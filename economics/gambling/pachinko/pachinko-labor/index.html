@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>パチンコ月50万円依存と労働転換</title>
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fffdf7; --ink:#1c1917; --muted:#6b6259; --line:#ddd3c3;
+  --red:#c81e1e; --red-soft:#fdecec; --gold:#b45309; --gold-soft:#fef3c7;
+  --green:#166534; --green-soft:#dcfce7; --navy:#1e3a5f; --navy-soft:#dbeafe;
+  --card:#fffdf7; --shadow:0 10px 30px rgba(60,40,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14110f;--paper:#1e1a17;--ink:#f2ece3;--muted:#b3a696;--line:#3a332c;
+  --red:#f87171;--red-soft:#3a1d1d;--gold:#fbbf24;--gold-soft:#3a2f14;
+  --green:#4ade80;--green-soft:#17301f;--navy:#93c5fd;--navy-soft:#1c2b3f;
+  --card:#1e1a17;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  line-height:1.85;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--navy)}
+button,input,select{min-height:36px;font:inherit}
+
+/* hero */
+.hero{padding:56px 0 8px}
+.kicker{font-size:.82rem;letter-spacing:.18em;color:var(--red);font-weight:700;margin:0 0 14px}
+h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.35;margin:0 0 18px;font-weight:800}
+h1 .hl{color:var(--red)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:42em;margin:0 0 26px}
+.verdict{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:24px 26px;box-shadow:var(--shadow);margin:0 0 14px}
+.verdict .big{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:800;line-height:1.55;margin:0 0 8px}
+.verdict p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center}
+.stat b{display:block;font-size:clamp(1.15rem,3.6vw,1.55rem);line-height:1.3;color:var(--red)}
+.stat span{font-size:.8rem;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.note{font-size:.85rem;color:var(--muted)}
+
+section{margin-top:56px}
+h2{font-size:clamp(1.4rem,4.5vw,1.9rem);line-height:1.45;margin:0 0 6px;font-weight:800}
+h2 .no{color:var(--red);margin-right:.4em}
+.sub{color:var(--muted);margin:0 0 20px}
+h3{font-size:1.12rem;margin:28px 0 8px}
+p{margin:0 0 14px}
+strong.r{color:var(--red)} strong.g{color:var(--green)} strong.n{color:var(--navy)}
+
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;font-size:.95rem;margin:16px 0}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--gold-soft);font-weight:700}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:640px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:5px 14px}
+  td.num{text-align:left;white-space:normal}
+  td::before{content:attr(data-l);display:block;font-size:.75rem;color:var(--muted);font-weight:700}
+}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.card.bad{background:var(--red-soft)} .card.good{background:var(--green-soft)}
+.card.info{background:var(--navy-soft)} .card.warn{background:var(--gold-soft)}
+
+.formula{background:var(--paper);border:1px dashed var(--gold);border-radius:16px;
+  padding:20px 22px;text-align:center;font-size:clamp(1rem,3.4vw,1.25rem);font-weight:700;line-height:1.7;margin:18px 0}
+.formula small{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:6px}
+
+ul.tight{margin:0 0 14px;padding-left:1.3em}
+ul.tight li{margin-bottom:6px}
+ol.steps{margin:0 0 14px;padding-left:1.4em}
+ol.steps li{margin-bottom:10px}
+
+/* calculator */
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.calc h3{margin-top:0}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:18px 0}
+@media(max-width:640px){.sliders{grid-template-columns:1fr}}
+.sl label{display:flex;justify-content:space-between;font-size:.92rem;font-weight:700;margin-bottom:2px}
+.sl label output{color:var(--red);font-variant-numeric:tabular-nums}
+.sl input[type=range]{width:100%;accent-color:var(--red);height:36px;margin:0}
+.sl .hint{font-size:.78rem;color:var(--muted);line-height:1.5}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:640px){.results{grid-template-columns:1fr}}
+.res{border-radius:14px;padding:16px;text-align:center;border:1px solid var(--line)}
+.res b{display:block;font-size:1.45rem;line-height:1.35}
+.res span{font-size:.8rem;color:var(--muted);display:block;line-height:1.55;margin-top:2px}
+.res.red{background:var(--red-soft)} .res.green{background:var(--green-soft)} .res.gold{background:var(--gold-soft)}
+#judge{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--navy-soft);font-weight:600}
+.chart{margin-top:22px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+.quote{font-size:clamp(1.15rem,3.8vw,1.45rem);line-height:1.7;font-weight:700;
+  border-left:5px solid var(--red);padding:6px 0 6px 20px;margin:24px 0}
+.hotline{background:var(--paper);border:2px solid var(--red);border-radius:16px;padding:20px 22px;margin:20px 0}
+.hotline h3{margin-top:0;color:var(--red)}
+.hotline ul{margin:0;padding-left:1.2em}
+.hotline li{margin-bottom:6px}
+.tel{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;font-size:.85rem;color:var(--muted)}
+footer li{margin-bottom:4px;word-break:break-all}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">月50万円の依存を、労働に換算する</p>
+  <h1>パチンコで月<span class="hl">50万円</span>溶かす脳を、<br>労働に向けたら救えるのか。</h1>
+  <p class="lede">結論から言う。救える可能性はある。ただし「気合いで働け」では救えない。
+  才能が数％、拾う人間がいて、借金が致命傷になる前に介入できて、はじめて逆転の計算が立つ。
+  逆に条件を外せば、行き先はほぼ計算どおり自己破産である。その両方を数字で並べる。</p>
+
+  <div class="verdict">
+    <p class="big">判定：条件付きで「救える」。無条件では「救えない」。</p>
+    <p>月50万円の損失を止めること自体が、月収50万円の昇給と同じ価値を持つ。
+    だから逆転の原資は本人のポケットの中にある。問題は、その原資を引き出す仕組み――
+    アクセス遮断、借金の凍結、拾う人間、即座に報酬が返る仕事――を誰が用意するかだ。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>年600万円</b><span>月50万円の損失の年間換算。5年で3,000万円、10年で6,000万円</span></div>
+    <div class="stat"><b>2.2％</b><span>過去1年でギャンブル等依存が疑われる者の割合（2021年全国調査、男性3.7％・女性0.7％）</span></div>
+    <div class="stat"><b>16.2兆円</b><span>2024年のパチンコ・パチスロ市場規模。参加人口690万人</span></div>
+    <div class="stat"><b>9.9％</b><span>自己破産の理由に「ギャンブル」が挙がった割合（2023年調査、複数回答）</span></div>
+  </div>
+  <p class="note">※依存が疑われる者の月額使用額の中央値は5万円（同調査）。月50万円はその10倍で、重症域の想定として扱う。</p>
+
+  <nav class="toc">
+    <a href="#calc">逆転シミュレーター</a><a href="#brain">脳汁の転換</a><a href="#talent">才能と拾う人（VS自認健常者）</a>
+    <a href="#invest">いくら・いつ</a><a href="#end">終わる人の計算</a><a href="#young">若者へ</a><a href="#politics">諸悪の根源</a>
+    <a href="#memo">メモ：認知の幅と2σ</a>
+  </nav>
+</header>
+
+<section id="calc">
+  <h2><span class="no">01</span>まず計算する：逆転シミュレーター</h2>
+  <p class="sub">スライダーを動かすと、「このまま」と「転換した場合」の差がその場で出る。初期値は月50万円の重症ケース。</p>
+  <div class="calc">
+    <h3>あなたの数字を入れてみる</h3>
+    <div class="sliders">
+      <div class="sl"><label>月の損失（パチンコ）<output id="oLoss"></output></label>
+        <input type="range" id="loss" aria-label="月の損失" min="5" max="100" step="5" value="50">
+        <div class="hint">勝った日を差し引いた、実質の月間マイナス。</div></div>
+      <div class="sl"><label>現在の借金<output id="oDebt"></output></label>
+        <input type="range" id="debt" aria-label="現在の借金" min="0" max="1000" step="10" value="300">
+        <div class="hint">カード・消費者金融・知人への借りなど合計。</div></div>
+      <div class="sl"><label>転換後の手取り月収<output id="oIncome"></output></label>
+        <input type="range" id="income" aria-label="転換後の手取り月収" min="10" max="80" step="1" value="28">
+        <div class="hint">一般労働者の所定内給与の平均は月34.1万円（2025年調査）。手取りはその8割前後。</div></div>
+      <div class="sl"><label>月の生活費<output id="oLiving"></output></label>
+        <input type="range" id="living" aria-label="月の生活費" min="8" max="40" step="1" value="18">
+        <div class="hint">家賃・食費・光熱・通信など最低限。</div></div>
+      <div class="sl"><label>転換への初期投資<output id="oInvest"></output></label>
+        <input type="range" id="invest" aria-label="転換への初期投資" min="0" max="500" step="10" value="150">
+        <div class="hint">生活の橋渡し、訓練、引っ越し、専門家費用など一括。本人の借金には上乗せせず、支援側・社会側が負担する前提。</div></div>
+      <div class="sl"><label>拾う人間の力<output id="oPicker"></output></label>
+        <input type="range" id="picker" aria-label="拾う人間の力" min="0" max="3" step="1" value="2">
+        <div class="hint">0=誰もいない／1=家族だけ／2=雇用主・支援者あり／3=強い伴走者あり</div></div>
+    </div>
+    <div class="results">
+      <div class="res red"><b id="rContinue">—</b><span>このまま3年続けた場合の累計損失（借金利息は別）</span></div>
+      <div class="res green"><b id="rPayback">—</b><span>支援側の初期投資が「損失を止めた分」で回収できるまでの期間</span></div>
+      <div class="res gold"><b id="rDebtFree">—</b><span>転換後、本人が余剰で借金を返し終えるまでの期間（初期投資は含めない）</span></div>
+    </div>
+    <div id="judge" role="status"></div>
+    <div class="chart">
+      <svg id="svg" viewBox="0 0 800 340" role="img" aria-label="累計収支の推移グラフ"></svg>
+      <div class="legend">
+        <span><i style="background:#c81e1e"></i>このまま（月損失が続く）</span>
+        <span><i style="background:#166534"></i>転換した場合（初期投資＋余剰の積み上げ）</span>
+      </div>
+    </div>
+    <p class="note">試算モデルであり、個人の結果を保証するものではない。借金利息、税金、賞与は単純化している。</p>
+  </div>
+</section>
+
+<section id="brain">
+  <h2><span class="no">02</span>「脳汁」は転換できるのか</h2>
+  <p class="sub">パチンコの快感は「当たるかもしれない」という不確実性への報酬反応で、労働の報酬は遅くて確実。ここが噛み合わない。</p>
+  <p>依存の正体は意志の弱さではなく、<strong>報酬の設計</strong>である。パチンコは数秒ごとに
+  「次こそ」という刺激を返し、労働は1か月後に給料を返す。脳から見れば、後者は報酬として弱すぎる。
+  だから「働く喜びを教える」ような説教は効かない。効くのは、労働側の報酬設計をパチンコに寄せることだ。</p>
+  <div class="cards">
+    <div class="card bad"><h3>転換に失敗する仕事</h3>
+      <p>成果が見えない単純作業、評価が年1回、頑張っても給料が1円も変わらない固定給のみ。
+      刺激の空白を脳が埋めようとして、ホールに戻る。「暇」と「無力感」が最大の再発トリガーになる。</p></div>
+    <div class="card good"><h3>転換に成功しやすい仕事</h3>
+      <p>営業・販売（数字が毎日動く）、技術職（資格・単価が階段状に上がる）、制作・職人（完成物が目に見える）、
+      出来高・歩合が混ざる仕事。小さな「当たり」が頻繁に返る設計が、脳汁の受け皿になる。</p></div>
+  </div>
+  <p>もう一つの条件は<strong class="r">アクセス遮断</strong>だ。意志でホールを素通りさせるのではなく、
+  入店制限の申告、カード・口座の管理を他人に渡す、生活圏からホールを外す（引っ越し・勤務地変更）。
+  依存症治療の現場でも、環境を変えることが本人の決意より先に来る。
+  日本ではパチンコは法律上「遊技」とされ、ギャンブル規制の外に置かれてきたため、
+  この遮断を本人の自己責任でやらせる構造になっている。ここは後で政治の話に戻る。</p>
+</section>
+
+<section id="talent">
+  <h2><span class="no">03</span>才能は数％、拾う人間が要る</h2>
+  <p class="sub">全員が逆転する計算は嘘になる。正直に確率で置く。そしてこの式は、ギャンブル依存者だけの話ではない。</p>
+  <p>前提として置くのはこの2つだ。<strong>才能のある者は数％しかいない</strong>こと。
+  そして<strong>その数％ですら、拾う人間がいなければ埋もれる</strong>こと。
+  月50万円を溶かせる人間には、集中力、数字への執着、負けても座り続ける胆力といった
+  「素質の原材料」はある。だが原材料は、そのままでは商品にならない。</p>
+  <div class="formula">
+    逆転 ＝ 才能（数％） × 拾う人間 × 遮断された環境 × 時間
+    <small>どれか1つがゼロなら、積はゼロになる。才能だけでは救われないし、支援だけでも伸びない。</small>
+  </div>
+  <table>
+    <thead><tr><th>100人いたら（試算モデル）</th><th class="num">割合の目安</th><th>行き先</th></tr></thead>
+    <tbody>
+      <tr><td data-l="区分">才能×拾い手が噛み合う</td><td class="num" data-l="割合">3人</td>
+        <td data-l="行き先">営業・技術・事業で頭角を現し、損失分を上回る収入に到達する「逆転組」</td></tr>
+      <tr><td data-l="区分">才能は普通、拾い手あり</td><td class="num" data-l="割合">37人</td>
+        <td data-l="行き先">派手な逆転はないが、安定就労と返済で生活が立て直る「回復組」。実はここが本命</td></tr>
+      <tr><td data-l="区分">拾い手なし・遮断なし</td><td class="num" data-l="割合">45人</td>
+        <td data-l="行き先">再発と借金の往復。介入が遅れるほど自己破産側へ寄る</td></tr>
+      <tr><td data-l="区分">借金・病気・孤立が重なる</td><td class="num" data-l="割合">15人</td>
+        <td data-l="行き先">就労自体が難しく、生活保護や障害年金など福祉の受け皿が先になる</td></tr>
+    </tbody>
+  </table>
+  <p class="note">※内訳は公式統計ではなく、このページの前提（才能数％＝3人）から置いた試算モデルの目安で、合計100人。分母は「月50万円級の重症者100人」であり、一般人口の割合ではない。</p>
+  <p>拾う人間とは、具体的には――事情を知った上で雇う雇用主、借金整理を一緒に進める弁護士・司法書士、
+  自助グループ（GA）の仲間、家族、支援機関の担当者。共通点は「本人の代わりに環境を管理し、
+  小さな成功を即座に認める」ことだ。逆に「金を貸す家族」「勝ったら返せと言う知人」は拾い手ではなく燃料である。</p>
+
+  <h3>これは、ギャンブルじゃなくても言える</h3>
+  <p>その通りである。才能が数％しかなく、その数％も拾う人間がいなければ埋もれる――これは依存症の特殊事情ではなく、
+  <strong>人間一般の初期設定</strong>だ。会社員でも、職人でも、学生でも、主婦・主夫でも同じ式が働いている。
+  違うのは、損失の速さと見え方だけである。</p>
+  <div class="cards">
+    <div class="card bad"><h3>ギャンブルをしてる人</h3>
+      <p>損失が<strong class="r">速く、目に見える</strong>。月50万円、借金、自己破産。だから「病気」「自己責任」と名指しされる。
+      だが原材料――集中力、数字への執着、胆力――はある。足りないのは、拾う人間と遮断された環境である。</p></div>
+    <div class="card info"><h3>自認健常者（実際は政治の犠牲者）</h3>
+      <p>損失が<strong class="n">遅く、見えない</strong>。低賃金、非正規、長時間労働、高い家賃と教育費、上がらない給料。
+      打っていないから「自分は正常だ」と思える。だが才能は埋もれたまま、時間だけが安く買い取られていく。
+      名指しされないだけで、こちらも政治の初期設定の犠牲者である。</p></div>
+  </div>
+  <table>
+    <thead><tr><th>比べる項目</th><th>ギャンブルをしてる人</th><th>自認健常者（実際は政治の犠牲者）</th></tr></thead>
+    <tbody>
+      <tr><td data-l="項目"><strong>才能</strong></td>
+        <td data-l="ギャンブルをしてる人">数％の原材料はあるが、ホールの中で燃えている</td>
+        <td data-l="自認健常者">同じく数％。ただし職場・学校・家庭の中で、使われないまま眠っている</td></tr>
+      <tr><td data-l="項目"><strong>拾う人間</strong></td>
+        <td data-l="ギャンブルをしてる人">雇用主、弁護士、自助グループ、支援者。いなければ再発する</td>
+        <td data-l="自認健常者">良い上司、師匠、先生、伴走者。いなければ「普通の給料」のまま一生が終わる</td></tr>
+      <tr><td data-l="項目"><strong>環境</strong></td>
+        <td data-l="ギャンブルをしてる人">ホールへのアクセスを遮断できるかで決まる</td>
+        <td data-l="自認健常者">消耗する職場・低賃金の産業・高い生活コストから離れられるかで決まる</td></tr>
+      <tr><td data-l="項目"><strong>損失の形</strong></td>
+        <td data-l="ギャンブルをしてる人">月50万円。年600万円。数字がはっきり出る</td>
+        <td data-l="自認健常者">機会損失。たとえば月5万円分を40年失えば2,400万円、月10万円分なら4,800万円。請求書は来ない</td></tr>
+      <tr><td data-l="項目"><strong>拾われなかった行き先</strong></td>
+        <td data-l="ギャンブルをしてる人">借金、自己破産、生活保護。派手に沈む</td>
+        <td data-l="自認健常者">低年金、老後の不安、静かに細る生活。沈んでいることに気づきにくい</td></tr>
+    </tbody>
+  </table>
+  <p>つまり対立は「依存者 vs 健常者」ではない。
+  <strong class="r">速く溶ける人</strong>と、<strong class="n">ゆっくり削られる自認健常者（実際は政治の犠牲者）</strong>の違いでしかない。
+  前者はパチンコを「遊技」と呼んで規制の外に置いた政治に、後者は労働・税・教育・住宅の設計をした政治に、それぞれ初期設定を握られている。</p>
+  <div class="formula">
+    人生の逆転 ＝ 才能（数％） × 拾う人間 × 才能が使える環境 × 時間
+    <small>ギャンブルをしてる人にも、自認健常者（実際は政治の犠牲者）にも、同じ式がかかる。どれか1つがゼロなら、積はゼロになる。</small>
+  </div>
+  <p>だから自認健常者が依存者を上から笑う構図は、計算が合っていない。
+  拾われなかった才能は、ホールでも会社でも同じように埋もれる。
+  違いは、埋もれ方が派手か地味かだけである。この話は最後、政治の設計に戻る。</p>
+</section>
+
+<section id="invest" aria-label="転換への初期投資">
+  <h2><span class="no">04</span>いくら投資して、いつ逆転するのか</h2>
+  <p class="sub">答えは借金の深さで変わる。早いほど安く、遅いほど高くつく。</p>
+  <table>
+    <thead><tr><th>段階</th><th class="num">必要な投資の目安</th><th>中身</th><th class="num">逆転までの期間</th></tr></thead>
+    <tbody>
+      <tr><td data-l="段階"><strong class="g">早期</strong>（借金100万円未満・仕事あり）</td>
+        <td class="num" data-l="投資">30万〜80万円</td>
+        <td data-l="中身">入店制限・口座管理、相談機関、自助グループ、必要なら転居。訓練は公的制度でほぼ無料</td>
+        <td class="num" data-l="期間">生活は3〜6か月で黒字化、借金返済は約1年</td></tr>
+      <tr><td data-l="段階"><strong>中期</strong>（借金300万円前後・仕事不安定）</td>
+        <td class="num" data-l="投資">100万〜200万円</td>
+        <td data-l="中身">半年分の生活費の橋渡し＋職業訓練＋債務整理の専門家費用。拾い手の伴走が必須</td>
+        <td class="num" data-l="期間">約2年半〜3年半で返済完了圏（月10万円余剰なら300万円で30か月）</td></tr>
+      <tr><td data-l="段階"><strong class="r">末期</strong>（借金600万円超・無職・孤立）</td>
+        <td class="num" data-l="投資">金より制度</td>
+        <td data-l="中身">自己破産・個人再生で借金を止め、生活保護や住居支援で生活を固定してから就労へ</td>
+        <td class="num" data-l="期間">2〜5年かけて再建</td></tr>
+    </tbody>
+  </table>
+  <p>ここで重要なのは回収の速さだ。月50万円の損失を止めれば、<strong>150万円の投資は3か月で回収</strong>できる。
+  昇給で回収しようとすれば月5万円アップでも30か月かかる。つまりこの投資の利回りは、
+  「稼ぐ」ことではなく「漏れを止める」ことから来る。社会全体で見ても、
+  1人を中期のうちに拾う費用は、末期まで放置して破産・福祉・医療で払う費用よりはるかに安い。</p>
+  <p>使える公的制度もある。求職者支援制度では、要件を満たせば
+  <strong>月10万円の給付金を受けながら無料の職業訓練</strong>（2〜6か月）を受けられる。
+  訓練費を自腹で数十万円払う前に、ハローワークでこの制度を確認するのが先だ。</p>
+  <h3>「いつ」が一番効くか</h3>
+  <ol class="steps">
+    <li><strong>借金が年収を超える前。</strong>超えると返済のために打つ、という最悪の動機が生まれる。</li>
+    <li><strong>仕事を失う前。</strong>職歴の空白は、拾い手の判断材料を消してしまう。</li>
+    <li><strong>家族・友人がまだ離れていないうち。</strong>拾い手の候補が残っている時期が、投資の回収率を決める。</li>
+  </ol>
+  <p>逆に言えば、この3つを過ぎた人間に「もっと早く相談しろ」と言うのは無意味だ。
+  過ぎた後は、制度で受け止めるしかない。それが次の話である。</p>
+</section>
+
+<section id="end">
+  <h2><span class="no">05</span>終わる人の計算：自己破産と、その先</h2>
+  <p class="sub">拾われなかった場合の行き先も、正直に計算する。</p>
+  <p>月50万円の損失を借金で埋めると、どうなるか。年利15％で借り続けた場合、
+  借金300万円の利息だけで月約3.8万円、600万円なら月約7.5万円。
+  返済ではなく利息を払うために借りる状態に入り、<strong class="r">借金は雪だるま式に増える</strong>。
+  手取り28万円の人間が月50万円溶かし、生活費18万円も払えば、赤字は月40万円（50＋18－28）。
+  借金で埋めれば1年で480万円、利息込みでは2年以内に1,000万円級に到達する計算だ。
+  ここまで来れば、通常の返済での立て直しは計算上ほぼ不可能だ。</p>
+  <div class="cards">
+    <div class="card bad"><h3>自己破産は「終わり」か</h3>
+      <p>破産の理由にギャンブルが挙がる割合は2023年調査で9.9％と、10年前の3.9％から増えている。
+      ギャンブルによる借金は免責不許可事由に当たり得るため、必ず借金が消えるとは限らない。
+      ただし裁判所の裁量で免責が認められる場合も多く、判断は事情次第。
+      だからこそ、闇金や知人の金に手を出す前に弁護士・法テラスへ行くことが分岐点になる。</p></div>
+    <div class="card good"><h3>犯罪者になるより、生活保護がはるかにマシ</h3>
+      <p>窃盗・詐欺・横領に手を出せば、被害者が生まれ、前科が付き、就労の道はさらに閉ざされる。
+      生活保護は憲法が保障する権利で、受給に犯罪歴は付かない。
+      恥ずかしさの比較で言っても、逮捕されて報道される恥と、窓口で相談する恥では桁が違う。
+      <strong>金に詰まったら、犯罪の前に福祉。順番を間違えるな。</strong></p></div>
+  </div>
+  <p>自己破産も生活保護も、人生の終了ではなく「借金と生活を固定して、再スタートの足場を作る制度」である。
+  終わりなのは制度を使うことではなく、制度を使わずに借金と犯罪と孤立の三点セットで沈むことだ。</p>
+</section>
+
+<section id="young">
+  <h2><span class="no">06</span>若者へ：どうせ死ぬのに、急ぐな</h2>
+  <p class="quote">人間はどうせいつか死ぬ。だからこそ、今日死ぬ理由にはならない。<br>
+  死は全員に必ず来る「最終回」であって、自分で前倒しするものではない。順番を早めるのは、もったいない。</p>
+  <p>借金は破産で消える場合がある。生活は生活保護で立て直せる。仕事は拾い手がいれば戻る。
+  だが命だけは、どの制度でも返ってこない。借金の額面と命の値段は、そもそも比較の対象ですらない。</p>
+  <p>「消えたい」と感じる夜があるなら、それは弱さではなく、脳と環境が限界を知らせているサインだ。
+  その夜にやることは一つでいい。誰かに電話すること。相談は無料で、名前を言わなくてもいい。</p>
+  <div class="hotline">
+    <h3>今すぐ話せる窓口（無料）</h3>
+    <ul>
+      <li>よりそいホットライン <span class="tel">0120-279-338</span>（24時間）</li>
+      <li>#いのちSOS <span class="tel">0120-061-338</span>（24時間）</li>
+      <li>いのちの電話 <span class="tel">0120-783-556</span>（毎日16時〜21時）／ <span class="tel">0570-783-556</span>（毎日10時〜22時）</li>
+      <li>こころの健康相談統一ダイヤル <span class="tel">0570-064-556</span></li>
+      <li>借金の相談：消費者ホットライン <span class="tel">188</span> ／ 法テラス <span class="tel">0570-078374</span></li>
+      <li>依存症の相談：お住まいの精神保健福祉センター・保健所、自助グループGA</li>
+    </ul>
+  </div>
+</section>
+
+<section id="politics">
+  <h2><span class="no">07</span>諸悪の根源は、政治ではないか</h2>
+  <p class="sub">最後に、このページの帰結を置く。</p>
+  <p>個人の脳、業界の設計、拾い手の不在。原因は複数ある。だが、その全部の「初期設定」を決めているのは政治だ。</p>
+  <ul class="tight">
+    <li><strong>パチンコを「遊技」と呼んでギャンブル規制の外に置いた</strong>のは法律であり、政治の決定である。
+    三店方式という換金の抜け道を何十年も放置してきたのも政治である。</li>
+    <li>市場規模16.2兆円、参加人口690万人という巨大産業がありながら、
+    依存対策は入店制限の自己申告など、本人の意志に依存する弱い仕組みが中心で、
+    その認知度は当事者以外では1割にも届かない。</li>
+    <li>低賃金と非正規雇用の拡大は、「労働の報酬が弱い」状態を社会全体に作った。
+    月の手取りが生活費で消える人間にとって、パチンコの「一発」は合理的に見えてしまう。
+    その土壌を作ったのも政策である。</li>
+    <li>生活保護の扶養照会への恐怖、自己破産への偏見など、制度を使う側の心理的コストを
+    高く保っているのも、制度設計と政治の言葉の問題である。</li>
+  </ul>
+  <p>もちろん、政治だけが悪いのではない。打ったのは本人であり、設計したのは業界であり、
+  拾わなかったのは周囲でもある。だが、<strong class="r">ルールを作り、抜け道を残し、
+  受け皿を細くしてきた責任</strong>は、個人の自己責任論では消えない。</p>
+  <div class="verdict">
+    <p class="big">結論：救えるかどうかは、才能の問題である前に、設計の問題である。</p>
+    <p>月50万円の漏れを止める投資は3か月で回収できるほど割がいいのに、その投資を担う仕組みが社会に薄い。
+    才能数％を拾い、残りを制度で受け止める設計を作るかどうか。それを決めるのは政治であり、
+    政治を決めるのは、結局のところ私たち自身である。諸悪の根源を政治に置くなら、
+    その政治を変える責任もまた、こちら側にある。</p>
+  </div>
+</section>
+
+<section id="memo">
+  <h2><span class="no">08</span>メモ：認知の幅を広げると、ギャンブル思考は止まる</h2>
+  <p class="sub">専門用語っぽく、あえて書く。確率の振れ幅は <strong>2σ（標準偏差の2倍）</strong>。
+  ここが腑に落ちると、熱が下がる。</p>
+
+  <p>認知が狭いと、目の前の一回が世界のすべてに見える。「次こそ当たる」「今の台は流れが来ている」
+  「負けを取り返す」――そのたびに脳汁（ドーパミン）が出て、席を立てなくなる。
+  だが認知の幅を広げて、1回ではなく1万回、1日ではなく1年、勝った日ではなく生涯の分布で見ると、
+  景色はまったく変わる。刺激の正体が、ただの<strong>振れ（ノイズ）</strong>だと分かってしまうからだ。
+  分かればドーパミンの出方は弱まり、ギャンブル思考そのものが止まる方向に向く。</p>
+
+  <div class="formula">
+    結果 ＝ 期待値（マイナス） ＋ 振れ（±2σ の中に約95％）
+    <small>σ（シグマ）は標準偏差＝振れの大きさの目安。正規分布では、結果の約95％が平均±2σの範囲に収まる。</small>
+  </div>
+
+  <div class="calc">
+    <div class="chart" style="margin-top:0">
+      <svg viewBox="0 0 800 270" role="img" aria-label="正規分布の図。平均プラスマイナス2σの範囲に約95パーセントが収まる">
+        <path d="M220,210 L220,187 C260,160 290,120 320,88 C350,56 375,40 400,40 C425,40 450,56 480,88 C510,120 540,160 580,187 L580,210 Z"
+              fill="#b45309" opacity="0.18"/>
+        <path d="M100,209 C170,207 200,198 220,187 C260,160 290,120 320,88 C350,56 375,40 400,40 C425,40 450,56 480,88 C510,120 540,160 580,187 C600,198 630,207 700,209"
+              fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="80" x2="720" y1="210" y2="210" stroke="currentColor" opacity="0.4"/>
+        <line x1="220" x2="220" y1="187" y2="210" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+        <line x1="400" x2="400" y1="40" y2="210" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+        <line x1="580" x2="580" y1="187" y2="210" stroke="currentColor" stroke-dasharray="4 4" opacity="0.6"/>
+        <text x="400" y="120" text-anchor="middle" font-size="26" font-weight="bold" fill="currentColor">約95％はこの中</text>
+        <text x="400" y="150" text-anchor="middle" font-size="15" fill="currentColor" opacity="0.75">どうせ、ここでぶれるだけ</text>
+        <text x="220" y="238" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">−2σ</text>
+        <text x="400" y="238" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">平均（期待値）</text>
+        <text x="580" y="238" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">＋2σ</text>
+        <text x="140" y="238" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.7">大負けの日</text>
+        <text x="660" y="238" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.7">大勝ちの日</text>
+      </svg>
+    </div>
+    <p class="note">※分布の形はイメージ図。パチンコの1回ごとの結果がきれいな正規分布になるわけではないが、
+    回数を重ねた合計・平均の振れは、この考え方で捉えられる。</p>
+  </div>
+
+  <div class="cards">
+    <div class="card bad"><h3>認知が狭いとき</h3>
+      <p>連チャンは「流れ」、ハマりは「そろそろ来る合図」に見える。勝てば自分の腕、負ければ取り返す理由になる。
+      振れの一つひとつに物語を付けるから、ドーパミンが出続けてやめられない。</p></div>
+    <div class="card good"><h3>認知が広いとき</h3>
+      <p>連チャンもハマりも、±2σの中の<strong class="g">ただのぶれ</strong>。次の一回で取り返せる根拠にはならない。
+      期待値がマイナスなら、中心そのものがマイナス側にあり、長く打つほど1回あたりの平均はその中心に寄り、
+      総額のマイナスだけが積み上がっていく。たまに＋2σを超えて勝つ日があるから錯覚するが、それも分布の端にすぎない。</p></div>
+  </div>
+
+  <p>こういうことを、はっきり書いておく意味はある。これを読んで
+  <strong>「どうせぶれるだけか」と気づき、やめる方向に向く人が多少は出る</strong>はずだからだ。
+  全員は救えなくても、多少でいい。少なくとも「勝ちに行く」から
+  「予算を決めた遊び代として使う」へ移れば、それで初めて本当に<strong>遊戯</strong>になる。
+  遊戯と言うなら、最初に上限を決めて、超えたら終わり。それが遊戯と依存の境目である。</p>
+
+  <p>逆に、こういう認知の道具を社会に置かなければ、沈むのは本人だけでは済まない。
+  家族が巻き込まれ、職場が荒れ、地域の金が細り、医療・福祉・治安のコストが膨らむ。
+  結局、<strong class="r">国全体が周りとともに沈む</strong>。
+  <strong class="r">資本家ですら例外ではない。</strong>
+  客と労働者が貧しくなれば市場そのものが細り、短期で吸い上げても、土台が崩れれば
+  自分の事業も資産も守れないからだ。誰か一人が勝ち逃げる計算は、社会全体では立たない。</p>
+
+  <div class="verdict">
+    <p class="big">メモの結論：2σを知ることは、小さなワクチンである。</p>
+    <p>振れを振れとして見られる人間は、熱に支配されにくい。その知識を広げるかどうかも、
+    結局は前の章と同じく、設計と政治の問題に戻ってくる。</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>出典・参考</strong>（2026年12月時点の公開情報）</p>
+  <ul>
+    <li>久里浜医療センター「ギャンブル障害およびギャンブル関連問題の実態調査」概要（2021年）：依存が疑われる者2.2％、月額中央値5万円ほか
+      <a href="https://www.ncasa-japan.jp/pdf/document40.pdf">https://www.ncasa-japan.jp/pdf/document40.pdf</a></li>
+    <li>日本精神神経学会「田辺等先生に『ギャンブル依存症』を訊く」
+      <a href="https://www.jspn.or.jp/modules/forpublic/index.php?content_id=33">https://www.jspn.or.jp/modules/forpublic/index.php?content_id=33</a></li>
+    <li>パチンコ・パチスロ市場規模16.2兆円・参加人口690万人（2024年、レジャー白書2025系データの紹介）
+      <a href="https://pachirinko.com/pachi.rekisi.html">https://pachirinko.com/pachi.rekisi.html</a></li>
+    <li>自己破産の理由（ギャンブル9.9％、2023年・日本弁護士連合会調査の紹介）
+      <a href="https://oohashi.web.app/jiko-hasan-riyuu.html">https://oohashi.web.app/jiko-hasan-riyuu.html</a></li>
+    <li>求職者支援制度（月10万円給付＋無料訓練、厚生労働省・労働局）
+      <a href="https://jsite.mhlw.go.jp/fukushima-roudoukyoku/newpage_00093.html">https://jsite.mhlw.go.jp/fukushima-roudoukyoku/newpage_00093.html</a></li>
+    <li>厚生労働省「電話相談窓口」
+      <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html">https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html</a></li>
+  </ul>
+  <p>このページの割合・期間・投資額は、前提を明示した試算モデルであり、医療・法律・福祉の個別判断に代わるものではない。
+  当事者・家族は、精神保健福祉センター、法テラス、福祉事務所など専門窓口へ相談してほしい。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var ids=["loss","debt","income","living","invest","picker"];
+  var el={}; ids.forEach(function(id){el[id]=document.getElementById(id);});
+  var pickerNames=["なし","家族だけ","雇用主・支援者あり","強い伴走者あり"];
+  function fmt(v){return v.toLocaleString("ja-JP");}
+  function months(m){
+    if(!isFinite(m)||m>600)return "返済不能圏";
+    if(m<1)return "1か月未満";
+    if(m<12)return "約"+Math.ceil(m)+"か月";
+    var y=Math.floor(m/12),r=Math.ceil(m%12);
+    return "約"+y+"年"+(r>0?r+"か月":"");
+  }
+  function draw(loss,surplus,invest){
+    var svg=document.getElementById("svg");
+    var W=800,H=340,padL=56,padR=16,padT=18,padB=36,monthsN=36;
+    var cont=[],conv=[];
+    for(var m=0;m<=monthsN;m++){
+      cont.push(-loss*m);
+      conv.push(-invest+surplus*m);
+    }
+    var min=Math.min.apply(null,cont.concat(conv)),max=Math.max.apply(null,cont.concat(conv));
+    if(max<0)max=0; if(min>0)min=0;
+    var range=(max-min)||1;
+    function X(m){return padL+(W-padL-padR)*m/monthsN;}
+    function Y(v){return padT+(H-padT-padB)*(max-v)/range;}
+    function line(arr,color){
+      var d=arr.map(function(v,m){return (m===0?"M":"L")+X(m).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");
+      return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/>';
+    }
+    var s="";
+    // gridlines at 0 and extremes
+    [max,0,min].forEach(function(v){
+      s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" opacity="'+(v===0?0.45:0.15)+'" stroke-width="1"/>';
+      s+='<text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="currentColor" opacity="0.7">'+fmt(Math.round(v))+'万</text>';
+    });
+    [0,12,24,36].forEach(function(m){
+      s+='<text x="'+X(m)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">'+m+'か月</text>';
+    });
+    s+=line(cont,"#c81e1e")+line(conv,"#166534");
+    // crossing point
+    var denom=(surplus+loss);
+    if(denom>0){
+      var cross=invest/denom;
+      if(cross<=monthsN){
+        var v=-loss*cross;
+        s+='<circle cx="'+X(cross)+'" cy="'+Y(v)+'" r="6" fill="#b45309" stroke="#fff" stroke-width="2"/>';
+        s+='<text x="'+X(cross)+'" y="'+(Y(v)-14)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">逆転点 約'+Math.ceil(cross)+'か月</text>';
+      }
+    }
+    svg.innerHTML=s;
+  }
+  function update(){
+    var loss=+el.loss.value,debt=+el.debt.value,income=+el.income.value,
+        living=+el.living.value,invest=+el.invest.value,picker=+el.picker.value;
+    document.getElementById("oLoss").textContent=loss+"万円/月";
+    document.getElementById("oDebt").textContent=fmt(debt)+"万円";
+    document.getElementById("oIncome").textContent=income+"万円";
+    document.getElementById("oLiving").textContent=living+"万円";
+    document.getElementById("oInvest").textContent=fmt(invest)+"万円";
+    document.getElementById("oPicker").textContent=pickerNames[picker];
+
+    var surplus=income-living;
+    document.getElementById("rContinue").textContent="−"+fmt(loss*36)+"万円";
+    document.getElementById("rPayback").textContent=loss>0?months(invest/loss):"—";
+    document.getElementById("rDebtFree").textContent=
+      debt===0?"借金なし":(surplus>0?months(debt/surplus):"余剰なし・要制度");
+
+    var judge=document.getElementById("judge");
+    var msg;
+    if(surplus<=0){
+      msg="判定：手取りが生活費以下では、転換しても余剰が生まれない。先に住居・生活の固定（福祉・支援）と収入の底上げが要る。才能以前の問題。";
+    }else if(debt>=600){
+      msg="判定：借金600万円超は通常返済の限界域。自己破産・個人再生で借金を止め、生活を固定してからの再建が現実的。犯罪より生活保護、まず法テラスへ。";
+    }else if(picker===0){
+      msg="判定：数字上は逆転可能でも、拾う人間ゼロでは再発リスクが高い。家族・支援機関・自助グループの誰か1人を先に確保すること。";
+    }else if(debt>=300){
+      msg="判定：中期。拾い手の伴走と債務整理を組み合わせれば、"+months(debt/surplus)+"で借金ゼロ圏。投資回収は損失停止分だけで"+months(invest/loss)+"。";
+    }else{
+      msg="判定：早期〜中期。損失を止めるだけで投資は"+months(invest/loss)+"で回収でき、借金も"+(debt===0?"なし":months(debt/surplus)+"で返済完了")+"。今が一番安く救える時期。";
+    }
+    judge.textContent=msg;
+    draw(loss,surplus,invest);
+  }
+  ids.forEach(function(id){el[id].addEventListener("input",update);});
+  update();
+})();
+</script>
+</body>
+</html>
