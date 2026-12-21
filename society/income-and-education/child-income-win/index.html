@@ -1,13 +1,81 @@
-<!doctype html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>親の年収階層で子どもの年収win確率はどう変わるか</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee;line-height:1.8}main{max-width:880px;margin:auto;padding:32px 20px 64px}a{color:#8ecbff}table{border-collapse:collapse;margin:16px 0}th,td{border:1px solid #444;padding:6px 12px;text-align:left}.muted{color:#aaa}.bar{background:#2a2a2a;height:18px;margin:4px 0 12px}.bar i{display:block;height:100%;background:#8ecbff}figure{margin:20px 0}figcaption{color:#aaa;font-size:.9em}</style></head><body><main>
-<h1>親の年収階層で子どもの年収win確率はどう変わるか</h1>
-<p>教育方法を一定として、親の世帯年収階層ごとに、子どもが同世代の年収中央値を超える確率（win確率）を推定したモデル。</p>
-<figure><div>200万円未満 34.9%</div><div class='bar'><i style='width:35%'></i></div><div>中間層 約55%</div><div class='bar'><i style='width:55%'></i></div><div>2,000万円以上 69.1%</div><div class='bar'><i style='width:69%'></i></div><figcaption>親の年収階層と子どものwin確率（推定モデル、飽和する形）</figcaption></figure>
-<h2>読み方</h2>
-<p>基準値は年収200万円未満で34.9%、2,000万円以上で69.1%。上がるが飽和する。金で買えるのは確率の底上げまでで、100%にはならないし、貧しくても3人に1人は中央値を超える。</p>
-<h2>補正要素</h2>
-<table><tr><th>要素</th><th>効き方</th></tr>
-<tr><td>持家／非持家</td><td>固定費の低さが挑戦回数を増やす</td></tr>
-<tr><td>都市部／準都市部／田舎</td><td>仕事と情報の密度</td></tr>
-<tr><td>時代（政治責任）</td><td>世代ごとの地合い</td></tr>
-<tr><td>運</td><td>強めに見積もる。ここが最後まで残る</td></tr></table>
-<p class='muted'>論文からの直接値ではなく推定モデル。</p><hr><p><a href='/muse-archive/'>トップへ戻る</a></p></main></body></html>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>親の年収階層で子供の年収中央値を超える確率はどうなるか？の推定</title>
+<style>
+:root{--ink:#18202b;--paper:#f7f5ef;--navy:#17365d;--gold:#b58a2a;--red:#9e2b25;--line:#c9c2b2;--soft:#fffdf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.85}
+main{max-width:980px;margin:auto;padding:42px 22px 72px}
+.kicker{letter-spacing:.28em;font-size:.78rem;color:var(--gold);font-family:system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.3;margin:.35em 0 .25em;color:var(--navy)}
+.lead{font-size:1.08rem;border-left:5px solid var(--gold);padding-left:16px}
+.box{background:var(--soft);border:1px solid var(--line);box-shadow:6px 6px 0 #e3ddcd;padding:24px;margin:28px 0}
+.box h2{margin:0 0 14px;color:var(--navy);font-size:1.35rem;border-bottom:2px solid var(--navy);padding-bottom:8px}
+.num{font-family:"Barlow Semi Condensed","Hiragino Kaku Gothic ProN",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;color:var(--red);white-space:nowrap}
+.big{font-size:clamp(2.6rem,8vw,5rem);line-height:1;color:var(--red);font-family:"Barlow Semi Condensed","Hiragino Kaku Gothic ProN",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:#fff;padding:18px;text-align:center}
+.card .label{font-family:system-ui,sans-serif;font-size:.9rem;color:#555}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}
+th,td{border-bottom:1px solid #ddd4c0;padding:9px 10px;text-align:left}
+th{background:var(--navy);color:#fff}td.p{text-align:right;font-family:"Barlow Semi Condensed","Hiragino Kaku Gothic ProN",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:700;color:var(--red)}
+.bar{height:14px;background:#e8e2d2;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--gold))}
+.thesis{border:2px solid var(--red);background:#fff8f2;padding:24px;margin:28px 0}
+.thesis h2{color:var(--red);margin-top:0}
+.small{font-size:.9rem;color:#666}.date{text-align:right;font-size:.82rem;color:#777;font-family:system-ui,sans-serif;margin-top:42px}
+a{color:var(--navy)}
+</style></head><body><main>
+<div class="kicker">SOCIETY / INCOME &amp; EDUCATION</div>
+<h1>親の年収階層で子供の年収中央値を超える確率はどうなるか？の推定</h1>
+<p class="lead">教育方法を一定として、親の世帯年収階層ごとに、子どもが成人後に同世代の年収中央値を超える確率（中央値超過確率）を推定したモデルである。数値は論文からの直接値ではなく、構造を考えるための推定モデルである。</p>
+
+<section class="box"><h2>論点1　金は確率を底上げするが、飽和する</h2>
+<div class="grid">
+<div class="card"><div class="label">親の世帯年収 200万円未満</div><div class="big">34.9%</div><div class="bar"><i style="width:34.9%"></i></div><p>貧しくても、およそ<b>3人に1人</b>は中央値を超える。</p></div>
+<div class="card"><div class="label">中間層</div><div class="big">約55%</div><div class="bar"><i style="width:55%"></i></div><p>五分を少し超える程度。ここが一番、環境と運で揺れる。</p></div>
+<div class="card"><div class="label">親の世帯年収 2,000万円以上</div><div class="big">69.1%</div><div class="bar"><i style="width:69.1%"></i></div><p>高所得でも<b>約3割は届かない</b>。金で買えるのは底上げまでである。</p></div>
+</div>
+<p>下限から上限までの差は <span class="num">69.1 − 34.9 = 34.2ポイント</span>。しかし年収が上がるほど伸びは鈍り、曲線は飽和する。つまり親の金は「勝ちを保証する券」ではなく、「負けにくくする保険」に近い。</p></section>
+
+<section class="box"><h2>論点2　階層別の基準値</h2>
+<table><tr><th>親の世帯年収</th><th style="text-align:right">子どもの中央値超過確率</th></tr>
+<tr><td>200万円未満<div class="bar"><i style="width:34.9%"></i></div></td><td class="p">34.9% ± 補正値</td></tr>
+<tr><td>200〜400万円<div class="bar"><i style="width:41.9%"></i></div></td><td class="p">41.9% ± 補正値</td></tr>
+<tr><td>400〜600万円 <span style="background:#b58a2a;color:#fff;font-size:.75rem;padding:2px 7px;border-radius:2px;font-family:system-ui,sans-serif">年収中央値付近</span><div class="bar"><i style="width:51.1%"></i></div></td><td class="p">51.1% ± 補正値</td></tr>
+<tr><td>600〜800万円<div class="bar"><i style="width:58.8%"></i></div></td><td class="p">58.8% ± 補正値</td></tr>
+<tr><td>800〜1,000万円<div class="bar"><i style="width:63.4%"></i></div></td><td class="p">63.4% ± 補正値</td></tr>
+<tr><td>1,000〜1,200万円<div class="bar"><i style="width:65.5%"></i></div></td><td class="p">65.5% ± 補正値</td></tr>
+<tr><td>1,200〜1,400万円<div class="bar"><i style="width:67.2%"></i></div></td><td class="p">67.2% ± 補正値</td></tr>
+<tr><td>1,400〜1,600万円<div class="bar"><i style="width:68.0%"></i></div></td><td class="p">68.0% ± 補正値</td></tr>
+<tr><td>1,600〜1,800万円<div class="bar"><i style="width:68.5%"></i></div></td><td class="p">68.5% ± 補正値</td></tr>
+<tr><td>1,800〜2,000万円<div class="bar"><i style="width:68.8%"></i></div></td><td class="p">68.8% ± 補正値</td></tr>
+<tr><td>2,000万円以上<div class="bar"><i style="width:69.1%"></i></div></td><td class="p">69.1% ± 補正値</td></tr></table>
+<p class="small">各値には下記の補正値が加減される。伸びが大きいのは200万円未満から800万円あたりまでで、それ以降は1階層上がっても数ポイント未満しか動かない。</p></section>
+
+<section class="box"><h2>論点3　年収以外の補正要素</h2>
+<table><tr><th>要素</th><th style="text-align:right">補正</th><th>効き方</th></tr>
+<tr><td>持家</td><td class="p">+4.0%</td><td>固定費の低さが挑戦回数を増やす</td></tr>
+<tr><td>持ち家じゃない</td><td class="p">−4.0%</td><td>家賃という固定費が挑戦を削る</td></tr>
+<tr><td>都市部</td><td class="p">0.0%</td><td>仕事と情報の密度が基準</td></tr>
+<tr><td>準都市部</td><td class="p">−3.0%</td><td>選択肢が少し細る</td></tr>
+<tr><td>田舎</td><td class="p">−7.0%</td><td>仕事と情報の密度が薄い</td></tr>
+<tr><td>政治責任（時代）</td><td class="p">+6.0% / 0.0% / −8.0%</td><td>世代ごとの地合い</td></tr>
+<tr><td>時代の運</td><td class="p">+12.0% / 0.0% / −12.0%</td><td>強めに見積もる。ここが最後まで残る</td></tr></table>
+<p>持家と非持家の差は <span class="num">8.0ポイント</span>、都市部と田舎の差は <span class="num">7.0ポイント</span>。親の年収階層を数段上げるのと同じくらいの重さが、住居と立地にはある。</p></section>
+
+<section class="thesis"><h2>論点4　政治という問題による影響</h2>
+<p>政治責任（時代）の補正は <span class="num">+6.0%</span> から <span class="num">−8.0%</span> まで、振れ幅 <span class="num">14.0ポイント</span>。これは親の年収を200〜400万円層から600〜800万円層へ上げる差（<span class="num">41.9% → 58.8%</span>、16.9ポイント）に匹敵する。個人の努力や家庭の金では埋めにくい部分を、時代の地合いが決めてしまう、というのがこのモデルの一番重い主張である。</p>
+<div style="border:3px solid var(--red);background:#fff;padding:20px;margin:20px 0;box-shadow:6px 6px 0 #e8c9c4">
+<p style="margin:0 0 8px"><b>Q：政治責任が +6.0ポイントなら、同世代を何人救えるか？</b></p>
+<p style="margin:0;font-size:1.25rem"><b>A：2000年生まれの同世代（約119万人）だけで <span class="num" style="font-size:2rem">約7.1万人</span> を救える。良い時代と悪い時代の差は <span class="num" style="font-size:2rem">約16.7万人</span> に達する。</b></p></div>
+<p>計算は単純で、<span class="num">人数 × 6.0%</span> である。2000年生まれをベースにすると、同世代は約119万人である。政治責任が <span class="num">+6.0%</span> なら、救えるのは <span class="num">119万人 × 6.0% ≒ 7.1万人</span> になる。逆に政治責任が <span class="num">−8.0%</span> の時代は、約119万人あたり <span class="num">約9.5万人</span> が反対側へ押し出される。良い時代と悪い時代の差は、2000年生まれの同世代だけで <span class="num">約16.7万人</span> に達する。</p>
+<div style="background:#ececec;border:1px solid #bbb;padding:20px;margin:20px 0">
+<h3 style="margin-top:0">「救える」の値はいくらか（救う基準＝年収400万円程度）</h3>
+<p>ここで「救う」とは、同世代の年収中央値である<b>年収400万円程度</b>のラインを超える側へ移ることとする。ただし注意が必要である。ラインを超えること自体は、年収399万円から401万円への移動でも成立する。つまり「救えた人数」から自動的に金額は決まらない。ここでは仮定として、ラインのすぐ下（例：年収350万円）からすぐ上（例：年収450万円）へ移る場合を置き、1人あたりの年収の上振れをおよそ <span class="num">+100万円／年</span> とする。移動幅が+50万円なら金額は半分、+200万円なら倍になる。</p>
+<p>2000年生まれの同世代で救える約7.1万人に当てはめると、<span class="num">7.1万人 × 100万円 ≒ 710億円／年</span> の所得が新たに生まれる計算になる。就労期間を40年とすれば、割引なしの単純合計で <span class="num">約28兆円</span> である。</p>
+<p>税・社会保険料として国や自治体に戻る分を所得の2〜3割と見れば、財政への還流だけでも <span class="num">約140億〜210億円／年</span>、40年で <span class="num">約5.6兆〜8.4兆円</span> になる。逆に言えば、<b style="color:var(--red);font-size:1.15em">政治責任が悪い時代に傾くこと</b>は、良い時代との差で見れば、1学年だけで毎年約1,670億円規模の所得と、約16.7万人の「中央値を超える人生」を静かに消すことと同義である。</p>
+<p class="small">注：+100万円／年はライン前後の移動を想定した概算であり、実際にはラインから遠い位置への移動や、所得以外の価値（安定・選択肢・次世代への波及）も含まれるため、これは下限寄りの目安である。</p></div>
+<p class="small">注：中央値は相対的な線なので、全員が同時に「中央値超え」になることはない。ここでの「救える人数」は、基準となる時代の中央値という絶対的な到達ラインに対して、到達できる人が何人増えるかという反実仮想の試算である。</p></section>
+
+<hr><p><a href="/muse-archive/">トップへ戻る</a></p>
+<div class="date">作成:2026/12/21 月曜 19時　更新日:2026/12/22 火曜 02時</div>
+</main></body></html>
