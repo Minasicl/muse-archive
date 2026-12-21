@@ -8,5 +8,13 @@
   ],
   "source_space": "ppv3bian-dong",
   "muse_public_url": "https://muse.ai/s/ppv3bian-dong-lxo7fxbxme09dl/kKDoYY_5swUMFw4AOojKCnsnbB-caHaWobVK74KBk5o",
-  "visibility": "public"
+  "visibility": "public",
+  "latest": "./",
+  "versions": [
+    {
+      "id": "change261220",
+      "date": "2026-12-20",
+      "path": "change261220/"
+    }
+  ]
 }
