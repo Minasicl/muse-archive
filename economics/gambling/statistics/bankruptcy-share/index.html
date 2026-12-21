@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ギャンブルで破産する人は給料の何％をぶっこんでいるか</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f1; --panel:#ffffff; --ink:#171a21; --sub:#5b6170; --line:#d9d9d2;
+  --red:#c81e2b; --red-soft:#fdecec; --amber:#b45309; --amber-soft:#fdf3e3;
+  --navy:#1d3557; --navy-soft:#e8eef6; --teal:#0f766e; --teal-soft:#e6f4f1;
+  --bar-bg:#e7e7e0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121418; --panel:#1b1e24; --ink:#f0f0ea; --sub:#a7adb8; --line:#32363f;
+    --red:#ff6b74; --red-soft:#3a1d20; --amber:#f5b04c; --amber-soft:#382a16;
+    --navy:#8fb3e8; --navy-soft:#1e2a3d; --teal:#4cc9b8; --teal-soft:#173330;
+    --bar-bg:#2b2f37;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+main{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+h1,h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;line-height:1.35}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800;margin:6px 0 14px}
+h2{font-size:clamp(21px,4.5vw,28px);font-weight:800;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--navy);text-underline-offset:3px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.lede{font-size:17px;color:var(--sub);max-width:42em}
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-no{font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(--red);font-size:20px}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;padding:2px 9px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+.tag-obs{background:var(--navy-soft);color:var(--navy)}
+.tag-est{background:var(--amber-soft);color:var(--amber)}
+.tag-model{background:var(--teal-soft);color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--sub);margin:18px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* 結論 */
+.verdict{background:var(--ink);color:var(--bg);border-radius:18px;padding:26px 24px;margin-top:26px}
+@media (prefers-color-scheme: dark){.verdict{background:#e9e9e2;color:#171a21}}
+.verdict .v-lead{font-size:15px;font-weight:700;opacity:.75;margin-bottom:4px}
+.verdict .v-big{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.3}
+.verdict .v-big em{font-style:normal;color:var(--red)}
+@media (prefers-color-scheme: dark){.verdict .v-big em{color:#c81e2b}}
+.verdict p{margin:12px 0 0;font-size:15px;opacity:.92}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.v-cell{border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:14px 16px}
+.v-cell .k{font-size:12px;font-weight:700;opacity:.75}
+.v-cell .v{font-size:clamp(24px,5.5vw,36px);font-weight:900;line-height:1.25}
+.v-cell .d{font-size:13px;opacity:.85}
+@media(max-width:560px){.v-grid{grid-template-columns:1fr}}
+
+/* カード・表 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .k{font-size:13px;font-weight:700;color:var(--sub)}
+.card .v{font-size:30px;font-weight:900;line-height:1.3}
+.card .v small{font-size:15px;font-weight:700}
+.card p{font-size:14px;color:var(--sub);margin:6px 0 0}
+.card.danger{border-color:var(--red)}
+.card.danger .v{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--navy-soft);color:var(--navy);font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+td .sub{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.hl{color:var(--red);font-weight:900}
+@media(max-width:640px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 14px}
+  tbody tr:last-child{border-bottom:none}
+  td{border:none;padding:3px 0;text-align:left;display:flex;justify-content:space-between;gap:16px}
+  td::before{content:attr(data-label);font-size:12px;font-weight:700;color:var(--sub);padding-top:3px}
+  td:first-child{font-weight:900;font-size:16px}
+  td:first-child::before{content:""}
+}
+
+/* バー */
+.bars{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.bar-row{display:grid;gap:4px}
+.bar-row .lab{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.bar-row .lab .amt{font-weight:900}
+.track{height:16px;background:var(--bar-bg);border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:var(--navy)}
+.fill.mid{background:var(--amber)}
+.fill.hot{background:var(--red)}
+.note{font-size:13px;color:var(--sub)}
+.callout{border-radius:14px;padding:18px 20px;font-size:15px}
+.callout.red{background:var(--red-soft)}
+.callout.amber{background:var(--amber-soft)}
+.callout.teal{background:var(--teal-soft)}
+.callout p:last-child{margin-bottom:0}
+.denom-note{background:var(--red-soft);border:2px solid var(--red);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;line-height:1.7;margin-top:14px}
+.denom-note .dn-label{color:var(--red);font-weight:900}
+.denom-flag{display:block;margin-top:8px;font-size:13px;font-weight:900;color:var(--red)}
+ul{margin:0 0 12px;padding-left:1.3em}
+li{margin-bottom:4px}
+
+/* スライダー */
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tool label{font-weight:900;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tool label output{color:var(--red);font-size:20px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red);cursor:pointer}
+.tool-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.tool-out .cell{background:var(--bg);border-radius:10px;padding:12px 14px}
+.tool-out .k{font-size:12px;font-weight:700;color:var(--sub)}
+.tool-out .v{font-size:24px;font-weight:900;line-height:1.3}
+
+/* 生活費スタック */
+.stack{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;min-width:0;text-align:center;padding:0 2px}
+.seg-rent{background:#5b6170}.seg-util{background:#8a90a0}.seg-phone{background:#b6bbc7;color:#171a21!important}
+.seg-food{background:#d9a441}.seg-gamble{background:var(--red)}
+@media (prefers-color-scheme: dark){.seg-gamble{background:#c81e2b}}
+.stack-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:10px;color:var(--sub)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* 出典 */
+.sources{display:grid;gap:12px}
+.source{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.source h3{margin-bottom:2px}
+.source p{font-size:14px;color:var(--sub);margin:0 0 8px}
+.source a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;word-break:break-all}
+/* ボタン試算・推移 */
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn-row .btn-lab{width:100%;font-size:13px;font-weight:900;color:var(--sub)}
+button.chip{font:inherit;font-weight:900;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){button.chip[aria-pressed="true"]{background:#c81e2b;border-color:#c81e2b}}
+button.chip:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.warn-big{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,4.5vw,27px);line-height:1.55;margin:0}
+.warn-big em{font-style:normal;color:var(--red)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>ギャンブルで破産する人は、<br>給料の何％をぶっこんでいるか</h1>
+  <p class="lede">国の実態調査に出てくる、相談機関利用者の「月平均71万5,990円」という数字を、年収に逆算して読み直す。中央値で見るか平均で見るかで、景色はまったく変わる。後半では依存データの推移と、胴元側から見た利益――特に競馬の取りすぎ――まで踏み込む。</p>
+  <div class="legend" aria-label="数値の種類の凡例">
+    <span><span class="tag tag-obs">観測値</span>調査で測られた数字</span>
+    <span><span class="tag tag-est">推計</span>分布などからの推定</span>
+    <span><span class="tag tag-model">モデル試算</span>前提を置いた計算</span>
+  </div>
+
+  <div class="verdict">
+    <p class="v-lead">結論</p>
+    <p class="v-big">壊れている人は、手取りの<em>50〜70％</em>を現金でぶっこむ。<br>平均層は給料の<em>2倍超</em>で、原資は貯金と借金。</p>
+    <p>相談機関に来た人の中央値は月15万円。年収中央値420万円の手取り（約328万円）に当てはめると、手取りの54.9％にあたる。一方、相談機関利用者の平均・月71.6万円は手取りの約262％。給料だけでは物理的に賄えない金額で、不足分は貯金の取り崩しと借金で埋まっている。</p>
+    <div class="v-grid">
+      <div class="v-cell">
+        <div class="k">相談機関利用者・中央値 <span class="tag tag-obs">観測値</span></div>
+        <div class="v num">月15万円</div>
+        <div class="d">年180万円 ＝ 手取り中央値の <strong class="num">54.9％</strong></div>
+      </div>
+      <div class="v-cell">
+        <div class="k">相談機関利用者・平均 <span class="tag tag-obs">観測値</span></div>
+        <div class="v num">月71万5,990円</div>
+        <div class="d">年約859万円 ＝ 手取り中央値の <strong class="num">約262％</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-no">一</span><h2>実態調査データ</h2></div>
+  <p>久里浜医療センター「令和5年度 ギャンブル障害およびギャンブル関連問題の実態調査」（2024年10月公表）。一般住民調査の有効回答は8,898票で、ギャンブル等依存が疑われる割合は全体1.7％（男性2.8％、女性0.5％）だった。<span class="tag tag-obs">観測値</span></p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="k">一般のギャンブル経験者</div>
+      <div class="v num">月9,000<small>円</small></div>
+      <p>1か月あたり使用金額の中央値。普通の人の「遊び」の水準。</p>
+    </div>
+    <div class="card">
+      <div class="k">依存が疑われる人（PGSI 8点以上）</div>
+      <div class="v num">月6<small>万円</small></div>
+      <p>中央値。最もお金を使った種類は男性でパチンコ43.4％・パチスロ24.5％、女性はパチンコ60.9％。</p>
+    </div>
+    <div class="card danger">
+      <div class="k">相談機関利用者</div>
+      <div class="v num">月15<small>万円</small> <small>／ 平均71万5,990円</small></div>
+      <p>中央値15万円、最大は月1,000万円。平均が中央値の約4.8倍あるのは、一部の高額層が引き上げているため。</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">相談機関利用者の借金と工面 <span class="tag tag-obs">観測値</span></h3>
+  <div class="cards">
+    <div class="card danger">
+      <div class="k">ギャンブル関連の借金経験（相談機関利用の当事者）</div>
+      <div class="v num">89.8<small>％</small></div>
+      <p>借金平均653万8,581円・中央値400万円・最大4,000万円。<span class="denom-flag">※分母注意：一般のギャンブラー全体の数字ではない（詳細は下の注釈）</span></p>
+    </div>
+    <div class="card">
+      <div class="k">お金の工面（複数回答）</div>
+      <div class="v num" style="font-size:22px;line-height:1.6">貯金55.7％<br>貸金業者43.2％</div>
+      <p>後払い決済35.9％、キャッシング29.7％、家族27.6％、金融機関20.8％。給料の外から原資を持ってきている姿がそのまま出ている。</p>
+    </div>
+    <div class="card">
+      <div class="k">問題となったジャンル／相談まで</div>
+      <div class="v num" style="font-size:22px;line-height:1.6">パチスロ35.8％<br>パチンコ33.3％</div>
+      <p>問題に気づいてから相談機関を利用するまで平均2.9年。きっかけは約半数が家族の勧めだった。</p>
+    </div>
+  </div>
+
+  <div class="denom-note" role="note"><span class="dn-label">※分母注意：</span>89.8％は日本人全体でもギャンブル経験者全体でもない。ギャンブル問題を抱えて公的相談機関を利用した人のうち、過去1年間にギャンブルをしていた当事者が対象（有効回答157人：借金経験あり141人・なし16人／無回答・無効2人）。借金平均653万8,581円・中央値400万円・最大4,000万円も、同じ対象者の中での数字である。</div>
+
+  <div class="callout amber" style="margin-top:18px">
+    <p><strong>旧調査との比較。</strong>2017年の調査では、生涯で依存が疑われる人は3.6％・約320万人、直近1年では0.8％・約70万人で、使用金額は月平均5.8万円・中央値4.5万円とされていた。調査手法が変わっているため単純比較はできないが、「相談に来る層の金額が桁違い」という構図は一貫している。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">二</span><h2>年収に逆算すると何％か</h2></div>
+  <p>物差しは国税庁「民間給与実態統計調査」令和7年分（2026年9月公表）。平均年収487万円、中央値は分布からの推計で約420万円（国税庁は中央値を公表していない）、400万円以下が47.1％を占める。<span class="tag tag-obs">観測値</span> <span class="tag tag-est">推計</span></p>
+  <p>手取りは額面の約77〜80％が目安。中央値420万円なら、手取り78％として約328万円（月約27.3万円）になる。ここに調査の金額を当てはめると——</p>
+
+  <table>
+    <thead>
+      <tr><th>層</th><th>月額</th><th>年額</th><th>額面中央値420万円比</th><th>手取り約328万円比</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>一般経験者・中央値<span class="sub">遊びの水準</span></td>
+        <td data-label="月額" class="num">9,000円</td>
+        <td data-label="年額" class="num">10.8万円</td>
+        <td data-label="額面比" class="num">2.6％</td>
+        <td data-label="手取り比" class="num">約3.3％</td>
+      </tr>
+      <tr>
+        <td>依存が疑われる人・中央値<span class="sub">PGSI 8点以上</span></td>
+        <td data-label="月額" class="num">6万円</td>
+        <td data-label="年額" class="num">72万円</td>
+        <td data-label="額面比" class="num">17.1％</td>
+        <td data-label="手取り比" class="num">約22％</td>
+      </tr>
+      <tr>
+        <td>相談機関利用者・中央値<span class="sub">実感に近い「真ん中の壊れ方」</span></td>
+        <td data-label="月額" class="num">15万円</td>
+        <td data-label="年額" class="num">180万円</td>
+        <td data-label="額面比" class="num">42.9％</td>
+        <td data-label="手取り比" class="num hl">54.9％</td>
+      </tr>
+      <tr>
+        <td>相談機関利用者・平均<span class="sub">高額層に引っ張られた値</span></td>
+        <td data-label="月額" class="num">71万5,990円</td>
+        <td data-label="年額" class="num">約859万円</td>
+        <td data-label="額面比" class="num hl">約205％</td>
+        <td data-label="手取り比" class="num hl">約262％</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:10px">平均年収487万円で見ても、相談機関利用者の平均層の年約859万円は額面の約176％。どの物差しでも給料を超えるので、原資は貯金と借金しかあり得ない、というのが逆算の結論になる。</p>
+
+  <div class="bars" style="margin-top:18px" aria-label="手取りに対する割合のバー">
+    <div class="bar-row">
+      <div class="lab"><span>一般経験者・中央値</span><span class="amt num">手取りの約3.3％</span></div>
+      <div class="track"><div class="fill" style="width:1.3%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><span>依存が疑われる人・中央値</span><span class="amt num">手取りの約22％</span></div>
+      <div class="track"><div class="fill mid" style="width:8.4%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><span>相談機関利用者・中央値</span><span class="amt num">手取りの54.9％</span></div>
+      <div class="track"><div class="fill hot" style="width:21%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><span>相談機関利用者・平均</span><span class="amt num">手取りの約262％</span></div>
+      <div class="track"><div class="fill hot" style="width:100%"></div></div>
+    </div>
+    <p class="note" style="margin:0">バーの長さは手取り比に比例（平均＝100％幅）。中央値と平均の開きが、そのまま「一部の人が桁違いに突っ込んでいる」ことの可視化になっている。</p>
+  </div>
+
+  <div class="tool" style="margin-top:18px">
+    <label for="takehome">自分の手取り（月）で換算すると <output id="takehome-out" class="num">27.3万円</output></label>
+    <input type="range" id="takehome" min="15" max="60" step="0.1" value="27.3" aria-label="手取り月額（万円）">
+    <div class="tool-out">
+      <div class="cell"><div class="k">一般・月9,000円</div><div class="v num" id="pct-general">3.3％</div></div>
+      <div class="cell"><div class="k">依存疑い・月6万円</div><div class="v num" id="pct-suspect">22.0％</div></div>
+      <div class="cell"><div class="k">相談機関利用者・中央値 月15万円</div><div class="v num" id="pct-median">54.9％</div></div>
+      <div class="cell"><div class="k">相談機関利用者・平均 月71.6万円</div><div class="v num" id="pct-mean">262.3％</div></div>
+    </div>
+    <p class="note" style="margin:10px 0 0">スライダーを動かすと、その手取りに対する各層の月額の割合が出る。<span class="tag tag-model">モデル試算</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">三</span><h2>生活費モデル ― どこまで突っ込めるか</h2></div>
+  <p>「家賃と光熱費は払う、食費は浮かせる」という前提で、手取り25万円の人が物理的に突っ込める上限を置いてみる。<span class="tag tag-model">モデル試算</span></p>
+
+  <div class="stack" role="img" aria-label="手取り25万円の内訳：家賃6万円、光熱費1.5万円、スマホ等1万円、最低食費2万円、ギャンブルに回せる残り14.5万円">
+    <div class="seg-rent" style="width:24%">家賃6万</div>
+    <div class="seg-util" style="width:6%">光熱</div>
+    <div class="seg-phone" style="width:4%"></div>
+    <div class="seg-food" style="width:8%">食費2万</div>
+    <div class="seg-gamble" style="width:58%">残り14.5万円＝手取りの58％</div>
+  </div>
+  <div class="stack-legend">
+    <span><span class="dot seg-rent"></span>家賃6万円</span>
+    <span><span class="dot seg-util"></span>光熱費1.5万円</span>
+    <span><span class="dot seg-phone"></span>スマホ等1万円</span>
+    <span><span class="dot seg-food"></span>最低限の食費2万円</span>
+    <span><span class="dot seg-gamble"></span>突っ込める残り14.5万円</span>
+  </div>
+
+  <ul style="margin-top:18px">
+    <li>固定で消えるのは10.5万円。残り<strong class="num">14.5万円＝手取りの58％</strong>が、そのまま突っ込める上限になる。</li>
+    <li>食費をもっと浮かせれば<strong class="num">65％前後</strong>、手取り35万円の人なら固定費の比率が下がって<strong class="num">70％近く</strong>まで行く。</li>
+    <li>相談機関利用者の中央値15万円／月は、手取り25万円のちょうど<strong class="num">60％</strong>。生活費モデルと観測値がほぼ一致する。</li>
+    <li>貯金や借金に手を出せば、その月だけ見れば100％超えも普通に起きる。相談機関利用者の平均71.6万円はその世界。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">四</span><h2>還元率と回転数 ― 玉ベースでは何％か</h2></div>
+  <p>パチンコの還元率は通常80〜90％程度とされる（政府調査で約85％という引用もあるが、断定できる公的数値ではないため目安として扱う）。返ってきた分も全部再投資すると、現金の元手に対して「打った玉の総額」は等比級数で膨らむ。<span class="tag tag-model">モデル試算</span></p>
+
+  <div class="cards">
+    <div class="card danger">
+      <div class="k">還元率90％・全額再投資</div>
+      <div class="v num">元手×10<small>倍</small></div>
+      <p>14.5万円 → 総投入約145万円。手取り25万円の<strong class="num">580％分</strong>の玉を打って、最後に14.5万円が全部消える。</p>
+    </div>
+    <div class="card">
+      <div class="k">還元率85％・全額再投資</div>
+      <div class="v num">元手×約6.7<small>倍</small></div>
+      <p>14.5万円 → 総投入約97万円。手取りの<strong class="num">約390％分</strong>。回転数は減るが、消える金額は同じ14.5万円。</p>
+    </div>
+  </div>
+
+  <div class="tool" style="margin-top:18px">
+    <label for="payout">還元率を変えてみる <output id="payout-out" class="num">90％</output></label>
+    <input type="range" id="payout" min="75" max="95" step="1" value="90" aria-label="還元率（パーセント）">
+    <div class="tool-out">
+      <div class="cell"><div class="k">総投入の倍率（元手比）</div><div class="v num" id="mult">10.0倍</div></div>
+      <div class="cell"><div class="k">元手14.5万円の総投入</div><div class="v num" id="gross">145万円</div></div>
+      <div class="cell"><div class="k">手取り25万円に対する割合</div><div class="v num" id="gross-pct">580％</div></div>
+    </div>
+    <p class="note" style="margin:10px 0 0">総投入 ＝ 元手 ÷（1 − 還元率）。還元率が高いほど「打てる量」は増えるが、全額再投資を続ける限り最終損失は元手全額で変わらない。</p>
+  </div>
+
+  <div class="callout amber" style="margin-top:18px">
+    <p><strong>読み方の注意。</strong>調査の「賭けるお金」が現金投入額なのか、還元分を含めた総投入なのかは定義次第で、この回転数モデルは「現金投入と仮定した場合の試算」である。また相談機関利用者の平均71万5,990円は最大月1,000万円という外れ値に引っ張られているので、実感に近いのは同じ相談機関利用者の中央値15万円の方で見るのがよい。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">五</span><h2>借金400万円に何ヶ月で到達するか</h2></div>
+  <p>相談機関利用の当事者における借金の中央値400万円は、額面中央値420万円の95％、手取り約328万円の約122％——手取り1年分を超える。平均653万8,581円（約654万円）は額面中央値の156％、手取りの約200％で、手取り2年分にあたる。<span class="tag tag-model">モデル試算</span></p>
+  <div class="denom-note" role="note"><span class="dn-label">※分母注意：</span>89.8％は日本人全体でもギャンブル経験者全体でもない。ギャンブル問題を抱えて公的相談機関を利用した人のうち、過去1年間にギャンブルをしていた当事者が対象（有効回答157人：借金経験あり141人・なし16人／無回答・無効2人）。借金平均653万8,581円・中央値400万円・最大4,000万円も、同じ対象者の中での数字である。</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="k">月10万円負け続けた場合</div>
+      <div class="v num">40<small>ヶ月</small></div>
+      <p>借金400万円に到達するまで約3年4ヶ月。</p>
+    </div>
+    <div class="card danger">
+      <div class="k">月15万円（相談機関利用者の中央値）負け続けた場合</div>
+      <div class="v num">約27<small>ヶ月</small></div>
+      <p>相談機関利用者の中央値ペースで約2年3ヶ月。問題に気づいてから相談まで平均2.9年という観測値と、ほぼ同じ時間軸で借金が積み上がる計算になる。</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">破産する人は一発で大負けしたというより、<strong>給料の6割前後を毎月、還元分込みで5〜6倍の回転数で回し続けた結果</strong>として、その金額に到達している。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">六</span><h2>年々増えているのか ― 依存データの推移</h2></div>
+  <p>まず前提として、有病率の調査は年ごとに尺度が変わっているため、数字をそのまま並べて「増えた・減った」とは言えない。久里浜医療センターの各調査では、2013年推計約536万人、2017年は生涯3.6％（約320万人）・直近1年0.8％（約70万人）、2020年度はSOGS5点以上で2.2％（約232万人）、2023年度はPGSI8点以上で1.7％（男性2.8％・女性0.5％、約178万人）とされている。<span class="tag tag-obs">観測値</span> <span class="tag tag-est">推計</span></p>
+  <div class="callout amber">
+    <p><strong>単純比較は不可。</strong>SOGSとPGSIでは拾い上げる範囲が違う。2020年度の2.2％と2023年度の1.7％の差を「減った」と読むのは誤りで、同じ物差しで測り直すまでは、有病率の増減は断定できない。</p>
+  </div>
+
+  <h3 style="margin-top:26px">ただし、相談ははっきり増えている <span class="tag tag-obs">観測値</span></h3>
+  <p>全国の精神保健福祉センターへのギャンブル等相談は、2017年度7,280件から2024年度19,114件へ、約2.6倍に増えた。依存症相談全体に占める割合も約29％から約48％へ上がっている。</p>
+  <div class="bars" aria-label="精神保健福祉センターのギャンブル等相談件数の推移">
+    <div class="bar-row"><div class="lab"><span>2017年度</span><span class="amt num">7,280件</span></div><div class="track"><div class="fill" style="width:38.1%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2018年度</span><span class="amt num">11,205件</span></div><div class="track"><div class="fill" style="width:58.6%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2019年度</span><span class="amt num">12,243件</span></div><div class="track"><div class="fill mid" style="width:64.1%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2020年度</span><span class="amt num">13,234件</span></div><div class="track"><div class="fill mid" style="width:69.2%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2021年度</span><span class="amt num">13,908件</span></div><div class="track"><div class="fill mid" style="width:72.8%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2022年度</span><span class="amt num">15,018件</span></div><div class="track"><div class="fill hot" style="width:78.6%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2023年度</span><span class="amt num">16,223件</span></div><div class="track"><div class="fill hot" style="width:84.9%"></div></div></div>
+    <div class="bar-row"><div class="lab"><span>2024年度</span><span class="amt num">19,114件（約2.6倍）</span></div><div class="track"><div class="fill hot" style="width:100%"></div></div></div>
+    <p class="note" style="margin:0">出典：愛知県計画資料（衛生行政報告例等）。相談件数の増加には、窓口の周知が進んだ分も含まれる。それでも8年で約2.6倍という伸びは、「困っている人が表に出てきている」ことの表れとして重い。</p>
+  </div>
+
+  <div class="cards" style="margin-top:18px">
+    <div class="card">
+      <div class="k">サポートコール相談件数</div>
+      <div class="v num" style="font-size:22px;line-height:1.6">2022年度 6,819件<br>2025年度 8,965件</div>
+      <p>ギャンブル依存症予防回復支援センターのサポートコールも、2022年度6,819件→2023年度7,897件→2024年度7,824件→2025年度8,965件と増えている。種類別ではパチンコ・スロットが約7割を占める。<span class="tag tag-obs">観測値</span></p>
+    </div>
+    <div class="card">
+      <div class="k">パチンコ参加人口（長期）</div>
+      <div class="v num" style="font-size:22px;line-height:1.6">1995年 約2,900万人<br>2025年 約720万人</div>
+      <p>市場規模も2005年34.9兆円→2025年16.2兆円と縮んだ。ただし足元は2023年660万人→2024年690万人→2025年720万人と回復している（レジャー白書系列／遊技業界データブック2026）。<span class="tag tag-obs">観測値</span></p>
+    </div>
+  </div>
+
+  <div class="callout red" style="margin-top:18px">
+    <p class="warn-big">遊ぶ人は減っているのに、相談は増えている。<br>市場が縮んでも、<em>残った客から深く取る</em>構造になっている。</p>
+    <p style="margin-top:12px">依存が疑われる人のオンライン化も進んでいる。コロナ前と比べてオンラインを始めた・増えた割合は、依存が疑われる人で19.9％、疑いのない人で3.6％。店に行かなくても24時間回せる環境では、「やめよう」と思った夜中こそが一番危ない。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">七</span><h2>逆視点 ― 女性と「脳汁ポイント」の設計</h2></div>
+  <p>入口の数字だけ見れば、依存が疑われる割合は男性2.8％に対して女性0.5％と、男性が圧倒的に多い。ところが依存が疑われる女性の中で最もお金を使ったのはパチンコ60.9％で、男性の43.4％より一本に集中している。「女性がはまりやすい脳」なのではない。パチンコが、女性の生活条件に刺さる形で設計・配置されている、というのが逆視点の見方になる。<span class="tag tag-obs">観測値</span></p>
+
+  <ul>
+    <li><strong>逃避の道具として都合が良すぎる。</strong>相手がいらない、会話がいらない、腕前を競わない。昼間に一人で入って一人で帰れる。家事・育児・介護・職場の人間関係から数時間だけ消える場所として、競馬場や雀荘より圧倒的に敷居が低い。</li>
+    <li><strong>動機がすり替わる。</strong>依存の動機は初期の「勝つ快楽（正の強化）」から、進行すると「不快を消す（負の強化）」へ移る。逃避型は後者に直結する。</li>
+    <li><strong>進行が速い。</strong>女性は開始から深刻化までが短い「テレスコーピング現象」が指摘されている。入口は狭いが、入ると一気に深くなる。</li>
+  </ul>
+
+  <h3 style="margin-top:24px">設計側は「脳汁ポイント」を計算している</h3>
+  <p>遊技機には、変動比率強化（いつ当たるか分からない報酬）、ニアミス演出（外れても当たりと同様に脳の報酬系を活性化させる）、LDW（負けを勝ちに見せる演出で、純損失でも脳が「勝った」と誤認識する）、確変・連チャン、音・光・振動の多感覚演出が組み込まれている。メーカーとホールは、<strong>「1円の損失あたり何ポイントの脳汁を配れるか」</strong>を確率・演出信頼度・出玉速度で調整し、客の滞在時間と客単価を最大化している。客はお金を払って刺激を買っているつもりでも、実際は刺激の配分表を設計した側が勝っている。</p>
+
+  <div class="tool" style="margin-top:18px">
+    <h3>ボタンで見る ― 損失に対して、どれだけ回され、どれだけ刺激を配られるか <span class="tag tag-model">モデル試算</span></h3>
+    <div class="btn-row" role="group" aria-label="還元率の選択">
+      <span class="btn-lab">還元率</span>
+      <button type="button" class="chip" data-rate="80" aria-pressed="false">80％</button>
+      <button type="button" class="chip" data-rate="85" aria-pressed="true">85％</button>
+      <button type="button" class="chip" data-rate="90" aria-pressed="false">90％</button>
+    </div>
+    <div class="btn-row" role="group" aria-label="月投入額の選択">
+      <span class="btn-lab">月投入額（現金で消える分）</span>
+      <button type="button" class="chip" data-amt="6" aria-pressed="false">6万円（依存疑い中央値）</button>
+      <button type="button" class="chip" data-amt="15" aria-pressed="true">15万円（相談機関利用者・中央値）</button>
+      <button type="button" class="chip" data-amt="71.6" aria-pressed="false">71.6万円（相談機関利用者・平均）</button>
+    </div>
+    <div class="tool-out">
+      <div class="cell"><div class="k">総投入量（回転数換算）</div><div class="v num" id="rev-gross">100万円</div></div>
+      <div class="cell"><div class="k">胴元に残る額（＝現金投入額）</div><div class="v num" id="rev-house">15万円</div></div>
+      <div class="cell"><div class="k">刺激イベント換算（月）</div><div class="v num" id="rev-points">14,000pt</div></div>
+      <div class="cell"><div class="k">損失1,000円あたりの刺激</div><div class="v num" id="rev-per">約93pt</div></div>
+    </div>
+    <p class="note" style="margin:12px 0 0">総投入 ＝ 投入額 ÷（1 − 還元率）。胴元に残る額は、還元分を全額回し直して最後に消える前提では投入額そのもので、1回転あたりの控除（総投入×（1−還元率））の積み重ねに等しい。刺激ポイントは仮置きの試算：総投入1万円あたり、リーチ6回×10pt＋激熱1回×50pt＋当り0.3回×100pt＝140ptと置いた。還元率が高いほど「同じ損失で買える刺激」は増えるが、消える現金は変わらない。そこが設計の妙であり、罠でもある。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">八</span><h2>逆視点の利益 ― 胴元はいくら取っているか</h2></div>
+  <p>客の損失は、裏返せば胴元の粗利である。2025年のパチンコ・パチスロは総売上16.2兆円、業界総粗利は約2.48兆円（粗利率約15.3％）で、内訳はパチンコ1.31兆円・パチスロ1.17兆円。還元率約85％という「甘さ」の裏で、業界は毎年2.5兆円近くを客の損失から得ている（DK-SIS白書2026／遊技業界データブック2026）。<span class="tag tag-obs">観測値</span></p>
+
+  <div class="cards">
+    <div class="card danger">
+      <div class="k">パチンコ・パチスロ業界総粗利（2025年）</div>
+      <div class="v num">約2.48<small>兆円</small></div>
+      <p>総売上16.2兆円、粗利率約15.3％。パチンコ1.31兆円・パチスロ1.17兆円。</p>
+    </div>
+    <div class="card danger">
+      <div class="k">JRA 売得金（2025年）</div>
+      <div class="v num">約3兆4,853<small>億円</small></div>
+      <p>第1国庫納付金約3,518億円（売得金の約10％）＋第2国庫納付金約321億円。払戻は70〜80％しか戻らない。</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">競馬の控除率は券種でここまで違う <span class="tag tag-obs">観測値</span></h3>
+  <p>JRAの法定控除率は20〜30％。単勝・複勝20％、馬連等22.5％、馬単・3連複25％、3連単27.5％、WIN5は30％。人気の「一攫千金」券種ほど、最初から差し引かれる割合が大きい設計になっている。</p>
+
+  <table>
+    <thead>
+      <tr><th>ギャンブル</th><th>還元率</th><th>100円賭けて平均で戻る額</th><th>胴元の取り分</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>宝くじ</td>
+        <td data-label="還元率" class="num">約46％</td>
+        <td data-label="戻る額" class="num">約46円</td>
+        <td data-label="取り分" class="num hl">約54円</td>
+      </tr>
+      <tr>
+        <td>競馬（JRA）<span class="sub">券種により70〜80％</span></td>
+        <td data-label="還元率" class="num">70〜80％</td>
+        <td data-label="戻る額" class="num">70〜80円</td>
+        <td data-label="取り分" class="num hl">20〜30円</td>
+      </tr>
+      <tr>
+        <td>パチンコ<span class="sub">目安</span></td>
+        <td data-label="還元率" class="num">約85％</td>
+        <td data-label="戻る額" class="num">約85円</td>
+        <td data-label="取り分" class="num">約15円</td>
+      </tr>
+      <tr>
+        <td>カジノ<span class="sub">一般的な目安</span></td>
+        <td data-label="還元率" class="num">95％前後</td>
+        <td data-label="戻る額" class="num">約95円</td>
+        <td data-label="取り分" class="num">約5円</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:10px">還元率は平均の話で、個人の結果は分散する。ただし回数を重ねるほど平均に近づくのが大数の法則で、長く回す人ほどこの表の数字に収束していく。</p>
+
+  <div class="callout red" style="margin-top:18px">
+    <p class="warn-big">競馬は、取りすぎである。</p>
+    <p style="margin-top:12px">3連単で27.5％、WIN5で30％を最初から差し引く設計は、予想の腕前以前に、回せば回すほど数学的に負ける構造を国が運営しているということだ。パチンコの約15％でさえ、積み上がれば業界粗利2.48兆円になる。胴元は脳汁ポイントの配分表を設計し、客は手取りの何割かをその対価として払い続けている。</p>
+    <p><strong>還元率を見ずに回すのは、値札を見ずに買い物を続けるのと同じである。</strong>「今日は勝てそう」という感覚の前に、まず自分の賭けているゲームが100円あたり何円を最初から引いているのかを知ること。それが、壊れる前にできる一番安い防衛になる。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">九</span><h2>出典</h2></div>
+  <div class="sources">
+    <div class="source">
+      <h3>久里浜医療センター 令和5年度実態調査（2024年10月公表）</h3>
+      <p>依存が疑われる割合1.7％、相談機関利用者の賭け金額（月平均71万5,990円・中央値15万円）、借金経験89.8％・借金平均653万8,581円・中央値400万円・最大4,000万円などの原典。朝日新聞系「債務整理のとびら」による調査の引用記事と、報告書概要PDF。</p>
+      <div class="denom-note" role="note"><span class="dn-label">※分母注意：</span>89.8％は日本人全体でもギャンブル経験者全体でもない。ギャンブル問題を抱えて公的相談機関を利用した人のうち、過去1年間にギャンブルをしていた当事者が対象（有効回答157人：借金経験あり141人・なし16人／無回答・無効2人）。借金平均653万8,581円・中央値400万円・最大4,000万円も、同じ対象者の中での数字である。</div>
+      <a href="https://saimuseiri.asahi.com/article/1654" target="_blank" rel="noopener">saimuseiri.asahi.com/article/1654</a><br>
+      <a href="https://www.pref.hokkaido.lg.jp/fs/1/2/0/1/6/7/6/9/_/%E8%B3%87%E6%96%992.pdf" target="_blank" rel="noopener">報告書概要PDF（北海道庁）</a>
+    </div>
+    <div class="source">
+      <h3>旧調査（2017年）</h3>
+      <p>生涯3.6％・約320万人、直近1年0.8％・約70万人、月平均5.8万円・中央値4.5万円。</p>
+      <a href="https://www.nippon.com/ja/articles/-/8066" target="_blank" rel="noopener">nippon.com/ja/articles/-/8066</a>
+    </div>
+    <div class="source">
+      <h3>年収の物差し：国税庁 民間給与実態統計調査 令和7年分（2026年9月公表）</h3>
+      <p>平均487万円、400万円以下が47.1％。中央値約420万円は分布からの推計で、国税庁は中央値を公表していない。手取りは額面の約77〜80％を目安とし、本ページでは78％（約328万円）で計算した。</p>
+    </div>
+    <div class="source">
+      <h3>依存データの推移・相談件数</h3>
+      <p>有病率推計は久里浜医療センター各調査（2013年・2017年・2020年度・2023年度、尺度が異なるため単純比較不可）。精神保健福祉センターのギャンブル等相談件数（2017年度7,280件→2024年度19,114件）は愛知県計画資料（衛生行政報告例等）。サポートコール件数はギャンブル依存症予防回復支援センター年次レポート。</p>
+      <a href="https://www.pref.aichi.jp/uploaded/attachment/609476.pdf" target="_blank" rel="noopener">愛知県計画資料（PDF）</a><br>
+      <a href="https://cms.gaprsc.or.jp/business_report/annual/inf2026093001.pdf" target="_blank" rel="noopener">サポートコール アニュアルレポート（PDF）</a>
+    </div>
+    <div class="source">
+      <h3>パチンコ市場・業界粗利／JRA売得金・控除率</h3>
+      <p>参加人口・市場規模・業界総粗利約2.48兆円は遊技業界データブック2026（DK-SIS白書2026、レジャー白書系列）。JRAの売得金・国庫納付金・法定控除率20〜30％はJRA公表資料に基づく。</p>
+      <a href="https://www.nichiyukyo.or.jp/_sys/wp-content/uploads/2026/11/20261105_DATABOOK-2026-ver03-HP.pdf" target="_blank" rel="noopener">遊技業界データブック2026（PDF）</a>
+    </div>
+    <div class="source">
+      <h3>還元率80〜90％について</h3>
+      <p>パチンコの還元率は通常80〜90％程度とされ、政府調査で約85％という引用もあるが、断定できる公的数値ではない。本ページでは目安として扱い、回転数モデルは現金投入を仮定した試算である。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>観測値＝調査で測られた数字、推計＝分布などからの推定、モデル試算＝前提を置いた計算。割合はすべて本文中の前提（年収中央値420万円・手取り78％など）に基づく。</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var th = document.getElementById('takehome');
+  var thOut = document.getElementById('takehome-out');
+  function fmtPct(x){ return (Math.round(x*10)/10).toFixed(1) + '％'; }
+  function updateTakehome(){
+    var man = parseFloat(th.value); // 万円
+    thOut.textContent = (Math.round(man*10)/10).toFixed(1) + '万円';
+    document.getElementById('pct-general').textContent = fmtPct(0.9 / man * 100);
+    document.getElementById('pct-suspect').textContent = fmtPct(6 / man * 100);
+    document.getElementById('pct-median').textContent = fmtPct(15 / man * 100);
+    document.getElementById('pct-mean').textContent = fmtPct(71.599 / man * 100);
+  }
+  th.addEventListener('input', updateTakehome);
+  updateTakehome();
+
+  var po = document.getElementById('payout');
+  var poOut = document.getElementById('payout-out');
+  function updatePayout(){
+    var r = parseInt(po.value, 10) / 100;
+    poOut.textContent = po.value + '％';
+    var mult = 1 / (1 - r);
+    var gross = 14.5 * mult;
+    document.getElementById('mult').textContent = (Math.round(mult*10)/10).toFixed(1) + '倍';
+    document.getElementById('gross').textContent = Math.round(gross) + '万円';
+    document.getElementById('gross-pct').textContent = Math.round(gross / 25 * 100) + '％';
+  }
+  po.addEventListener('input', updatePayout);
+  updatePayout();
+
+  // 逆視点ボタン試算
+  var revRate = 85, revAmt = 15; // ％ / 万円
+  function fmtMan(x){
+    if (x >= 100) return Math.round(x).toLocaleString('ja-JP') + '万円';
+    return (Math.round(x*10)/10).toFixed(1) + '万円';
+  }
+  function updateRev(){
+    var r = revRate / 100;
+    var gross = revAmt / (1 - r); // 万円
+    var points = gross * 140; // 総投入1万円あたり140pt（仮置き）
+    var per1000 = points / (revAmt * 10); // 損失1,000円あたり（万円→千円は×10）
+    document.getElementById('rev-gross').textContent = fmtMan(gross);
+    document.getElementById('rev-house').textContent = fmtMan(revAmt);
+    document.getElementById('rev-points').textContent = Math.round(points).toLocaleString('ja-JP') + 'pt';
+    document.getElementById('rev-per').textContent = '約' + Math.round(per1000) + 'pt';
+  }
+  function wireChips(attr, apply){
+    var chips = document.querySelectorAll('button.chip[data-' + attr + ']');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chips.forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+        chip.setAttribute('aria-pressed', 'true');
+        apply(parseFloat(chip.getAttribute('data-' + attr)));
+        updateRev();
+      });
+    });
+  }
+  wireChips('rate', function(v){ revRate = v; });
+  wireChips('amt', function(v){ revAmt = v; });
+  updateRev();
+})();
+</script>
+</body>
+</html>
