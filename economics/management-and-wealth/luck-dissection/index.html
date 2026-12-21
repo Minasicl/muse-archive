@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>金持ち思考Q&amp;A｜運は入口の偶然、富は位置の所有権</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f1; --panel:#ffffff; --ink:#16191d; --sub:#5b6068; --line:#d8d8d2;
+  --red:#bf3b1f; --gold:#9a6b12; --gold-bg:#f7ecd2; --dark:#16191d; --dark-ink:#f2efe6;
+  --good:#1e6b4a; --bad:#bf3b1f;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101214; --panel:#1a1d20; --ink:#ece9e0; --sub:#a7abb2; --line:#33373c;
+    --red:#e0653f; --gold:#d9a83f; --gold-bg:#2c2513; --dark:#050607; --dark-ink:#f2efe6;
+    --good:#4cc38a; --bad:#e0653f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:17px;line-height:1.85;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.num{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.02em}
+a{color:var(--red)}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--red);width:0;z-index:50}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 70px}
+
+/* hero */
+.hero{background:var(--dark);color:var(--dark-ink);margin:0 -20px;padding:52px 28px 40px}
+.hero .kicker{font-size:13px;letter-spacing:.28em;color:#c9a44a;font-weight:700}
+.hero h1{font-size:clamp(30px,6.4vw,54px);line-height:1.32;margin:16px 0 18px;font-weight:900}
+.hero h1 em{font-style:normal;color:#e8b64c}
+.hero p{margin:0 0 8px;color:#cfcabf;max-width:42em}
+.hero p strong{color:#fff}
+.ladder{margin-top:30px;border-top:1px solid #333}
+.rung{display:flex;align-items:center;gap:14px;padding:11px 2px;border-bottom:1px solid #2a2d30;flex-wrap:wrap}
+.rung .who{font-weight:900;min-width:9.5em}
+.rung .what{color:#b9b4a6;font-size:14.5px;flex:1;min-width:220px}
+.rung .take{font-family:"IBM Plex Mono",monospace;font-weight:700;color:#e8b64c;text-align:right}
+.rung.bottom .who{color:#e0653f}
+.rung.top .who{color:#e8b64c}
+.ladder-note{font-size:13.5px;color:#8f8a7c;margin-top:12px}
+.rung-note{font-size:13px;line-height:1.75;color:#a39d8d;padding:8px 2px 12px 11em;border-bottom:1px solid #2a2d30}
+@media (max-width:640px){.rung-note{padding-left:2px}}
+
+/* toc */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}
+.toc a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.toc a:hover{border-color:var(--red);color:var(--red)}
+.toc a .n{font-family:"IBM Plex Mono",monospace;color:var(--red);margin-right:6px}
+
+/* Q sections */
+.q{display:grid;grid-template-columns:86px 1fr;gap:0 22px;padding:44px 0 10px;border-bottom:1px solid var(--line)}
+.q-rail{text-align:right;padding-top:6px}
+.q-num{font-family:"IBM Plex Mono",monospace;font-size:34px;font-weight:700;color:var(--red);line-height:1}
+.weight{margin-top:10px;font-size:11px;color:var(--sub);letter-spacing:.12em}
+.weight .bar{height:5px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.weight .bar i{display:block;height:100%;background:var(--red)}
+.q h2{font-size:clamp(22px,4.4vw,30px);line-height:1.45;margin:0 0 14px;font-weight:900}
+.verdict{font-size:19px;font-weight:900;line-height:1.65;margin:0 0 16px}
+.verdict .hl{background:linear-gradient(transparent 62%,var(--gold-bg) 62%);padding:0 2px}
+.q p{margin:0 0 16px}
+.q ul{margin:0 0 16px;padding-left:1.3em}
+.q li{margin-bottom:6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.box .box-t{font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--red);margin-bottom:8px}
+.box p:last-child{margin-bottom:0}
+.box.gold{background:var(--gold-bg);border-color:transparent}
+.oneline{border-left:5px solid var(--red);padding:4px 0 4px 16px;font-weight:900;font-size:18px;margin:22px 0 8px;line-height:1.7}
+.q h3{font-size:clamp(19px,3.6vw,23px);line-height:1.55;margin:34px 0 12px;font-weight:900}
+.q h3 .hl{background:linear-gradient(transparent 62%,var(--gold-bg) 62%);padding:0 2px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:900}
+td.r,th.r{text-align:right}
+td .num{white-space:nowrap}
+.tbl-note{font-size:13px;color:var(--sub);margin-top:-6px}
+
+/* calculators */
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
+.calc .box-t{font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--red);margin-bottom:14px}
+.calc label{display:block;font-weight:700;font-size:14.5px;margin:14px 0 4px}
+.calc input[type=range]{width:100%;height:36px;accent-color:var(--red)}
+.calc .val{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--red)}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.calc-out .cell{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.calc-out .cell .cap{font-size:12.5px;color:var(--sub);font-weight:700}
+.calc-out .cell .amt{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:clamp(16px,3.6vw,21px)}
+.calc-out .cell.hot{outline:2px solid var(--red)}
+
+/* judge */
+.judge-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.judge-progress{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;color:var(--red)}
+.judge-bar{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.judge-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.judge-shuffle{min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--panel);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.judge-shuffle:hover{border-color:var(--red);color:var(--red)}
+.judge-note{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.judge-q{margin:26px 0}
+.judge-q .axis{font-size:12.5px;font-weight:900;letter-spacing:.16em;color:var(--gold)}
+.judge-q p{font-weight:900;font-size:18px;line-height:1.6;margin:2px 0 10px}
+.judge-opts{display:grid;gap:8px}
+.judge-opts button{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:52px;
+  padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--panel);color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;line-height:1.65;cursor:pointer}
+.judge-opts button:hover{border-color:var(--gold)}
+.judge-opts button .letter{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--red);flex:none;padding-top:1px}
+.judge-opts button.sel{background:var(--dark);border-color:var(--dark);color:var(--dark-ink)}
+.judge-opts button.sel .letter{color:#e8b64c}
+.judge-feedback{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--gold-bg);
+  font-size:14.5px;font-weight:700;line-height:1.75}
+.judge-feedback.show{display:block}
+#judge-result{display:none;margin-top:30px;background:var(--dark);color:var(--dark-ink);border-radius:16px;padding:26px 24px}
+#judge-result.show{display:block}
+#judge-result .score{font-family:"IBM Plex Mono",monospace;font-weight:700;color:#e8b64c;font-size:15px;letter-spacing:.08em}
+#judge-result .rank{font-size:clamp(23px,5vw,32px);font-weight:900;line-height:1.45;margin:6px 0 10px}
+#judge-result .rank em{font-style:normal;color:#e8b64c}
+#judge-result p{margin:0 0 12px;color:#cfcabf;font-size:15.5px}
+#judge-result p b{color:#fff}
+.judge-axes{margin:16px 0 4px;border-top:1px solid #33363a}
+.judge-axis{display:grid;grid-template-columns:9em 1fr 3em;gap:12px;align-items:center;
+  padding:8px 0;border-bottom:1px solid #2a2d30;font-size:14px;font-weight:700}
+.judge-axis .track{height:6px;background:#33363a;border-radius:3px;overflow:hidden}
+.judge-axis .track i{display:block;height:100%;background:#e8b64c}
+.judge-axis .pts{font-family:"IBM Plex Mono",monospace;text-align:right;color:#e8b64c}
+.judge-axis.weak{color:#e0653f}
+@media (max-width:640px){.judge-axis{grid-template-columns:7em 1fr 2.6em;gap:8px;font-size:13px}}
+
+/* finale */
+.finale{background:var(--dark);color:var(--dark-ink);margin:48px -20px 0;padding:44px 28px 36px}
+.finale h2{font-size:clamp(24px,5vw,36px);margin:0 0 8px;font-weight:900;line-height:1.45}
+.finale h2 em{font-style:normal;color:#e8b64c}
+.finale>p{color:#cfcabf}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.ex .card{border:1px solid #33363a;border-radius:14px;padding:18px}
+.ex .card h3{margin:0 0 8px;font-size:17px;color:#e8b64c}
+.ex .card p{margin:0;color:#cfcabf;font-size:15px;line-height:1.75}
+.ex .card p b{color:#fff}
+.sources{margin-top:36px;font-size:13.5px;color:var(--sub);line-height:1.9}
+.sources h3{color:var(--ink);font-size:15px;margin:0 0 6px}
+.sources ul{margin:0;padding-left:1.2em}
+.stamp{text-align:right;font-size:12.5px;color:var(--sub);margin-top:34px;font-family:"IBM Plex Mono",monospace}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .q{grid-template-columns:1fr}
+  .q-rail{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:10px}
+  .weight{flex:1;margin-top:0}
+  .ex{grid-template-columns:1fr}
+  .calc-out{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .hero,.finale{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  th,td{padding:8px 9px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">運という解剖 Q＆A ── 全10問、下に行くほど重い</div>
+  <h1>運がいいで成り上がる奴なんて、<br>ごく少数。あるいは嘘。<br><em>運は入口の偶然で、<br>富は位置の所有権。</em></h1>
+  <p>出来るやつは、運を当てるのではない。<strong>運が来たときに一番刈り取れる位置へ、先に座っている。</strong>このページは、その「位置」の正体を10の問いで掘り下げる。きれいごと抜きでいく。</p>
+  <div class="ladder">
+    <div class="rung bottom"><span class="who">クルー／バイト</span><span class="what">時間を売る。代わりはいくらでもいる。価格もシフトも決められない</span><span class="take">時給だけ</span></div>
+    <div class="rung"><span class="who">店舗の運営者</span><span class="what">売上は大きいが、人件費・廃棄・家賃を全部抱える</span><span class="take">残りカス</span></div>
+    <div class="rung"><span class="who">加盟店オーナー</span><span class="what">事業リスクを持つ代わりに、複数店・売却の権利を持つ</span><span class="take">利益＋出口 ＜ FCでほぼ負け</span></div>
+    <div class="rung-note">※ 本部は加盟金とロイヤリティで先に刈り、加盟店は借入と固定費で下振れを持ち、成功しても段階制で本部取り分が上がり、売却にも本部承認が要るため、利益と出口を持ってもフランチャイズ構造ではほぼ負ける。フランチャイズは負のギャンブルに近い。ロイヤリティ方式の内訳はQ5参照。</div>
+    <div class="rung"><span class="who">本部・土地の所有者</span><span class="what">ブランド・物流・一等地を所有し、売上から先に抜く</span><span class="take">ロイヤリティ＋賃料</span></div>
+    <div class="rung top"><span class="who">資本の配分者</span><span class="what">関所そのものを買い、配当と売却益を再投資して位置を増やす</span><span class="take">配当＋複利</span></div>
+  </div>
+  <p class="ladder-note">同じハンバーガー1個の売上でも、座る位置で取り分が桁違いに変わる。努力量の差ではない。配分の差だ。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#q1"><span class="n">Q1</span>運の正体</a>
+  <a href="#q2"><span class="n">Q2</span>関所を見る</a>
+  <a href="#q3"><span class="n">Q3</span>案が無いと死ぬ</a>
+  <a href="#q4"><span class="n">Q4</span>資本金はいくら</a>
+  <a href="#q5"><span class="n">Q5</span>売上≠金持ち</a>
+  <a href="#q6"><span class="n">Q6</span>クルーは奴隷</a>
+  <a href="#q7"><span class="n">Q7</span>ストーリー性</a>
+  <a href="#q8"><span class="n">Q8</span>配当・配分・複利</a>
+  <a href="#q9"><span class="n">Q9</span>位置の取り方と出口</a>
+  <a href="#q10"><span class="n">Q10</span>確率と遺伝子</a>
+</nav>
+
+<!-- Q1 -->
+<section class="q" id="q1">
+  <div class="q-rail"><div class="q-num">Q1</div><div class="weight">重さ<div class="bar"><i style="width:10%"></i></div></div></div>
+  <div>
+    <h2>「運が良くて成り上がった」って、本当にあるの？</h2>
+    <p class="verdict">ごく少数か、嘘。<span class="hl">分母が消えているだけ</span>だ。</p>
+    <p>同じ波に乗った人は大勢いた。消えた人は物語にならないから、残った人だけが「運が良かった」と語る。生存者バイアスというやつで、成功談はだいたいこの形をしている。本当に運なのは着火の時期だけで、そこまで低固定費で生き残り、時間の余剰を持って待てたことの方が本体だ。</p>
+    <p>しかも「運が良かった」は便利な言葉だ。謙遜にもなるし、教材にもなるし、再現方法を聞かれなくて済む。だが実態は逆で、運は誰の前にも何度か来る。来たときに、取り分が最大になる位置に座っていたかどうか。それだけが差になる。</p>
+    <div class="box">
+      <div class="box-t">事例 ── 同じ波、違う座席</div>
+      <p>ブームが来れば、波の上で働く人全員の売上が伸びる。だが伸びた分の大半は、立地・ブランド・在庫・顧客接点を所有する側へ流れる。波に乗った全員が豊かになるわけではない。<b>波は全員を濡らすが、刈るのは関所の所有者だけ</b>だ。</p>
+    </div>
+    <p class="oneline">運は入口の偶然。富は、その偶然を受け止める位置を先に所有していたかどうかで決まる。</p>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="q" id="q2">
+  <div class="q-rail"><div class="q-num">Q2</div><div class="weight">重さ<div class="bar"><i style="width:20%"></i></div></div></div>
+  <div>
+    <h2>出来る経営者は、何を見ているの？</h2>
+    <p class="verdict">商品でも努力量でもない。<span class="hl">金の流れの「関所」</span>を見ている。</p>
+    <p>問いは4つしかない。誰が払うのか。誰が価格を決めるのか。誰が在庫と信用のリスクを持つのか。誰が手数料を抜くのか。自分が関所に立っているのか、関所へ通行料を払う側なのか。ここを間違えると、売上を増やすほど忙しくなって、利益は他人のものになる。</p>
+    <p>普通の経営思考は「売上を増やす・コストを削る・自分が頑張る」。金持ち思考は「取り分率・所有権・非対称性」を見る。下振れは低固定費で限定し、上振れは在庫・株式・事業売却で青天井にする。この視点の切り替えが、経営者と資本家の境目だ。</p>
+    <div class="box gold">
+      <div class="box-t">関所の見分け方</div>
+      <p>「この商売で、寝ていても金が入る権利を持っているのは誰か？」と聞けばいい。答えが自分でなければ、どれだけ優秀でも通行料を払う側だ。優秀な通行人は、関所の所有者を豊かにする。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section class="q" id="q3">
+  <div class="q-rail"><div class="q-num">Q3</div><div class="weight">重さ<div class="bar"><i style="width:32%"></i></div></div></div>
+  <div>
+    <h2>案が無いと失敗するの？「味には自信があるんですけど」</h2>
+    <p class="verdict">失敗しやすい。<span class="hl">「味がいい」は案ではない。</span></p>
+    <p>数字を置く。ラーメン店は開業後<span class="num">1年以内に約40％、3年以内に約70％</span>が閉店・廃業するという飲食店ドットコムの過去調査の引用が広く出回っている。カフェも似たようなもので、累積廃業率は<span class="num">1年で約3割、3年で約6割、6年で約8割超</span>とされる。つまり「案なしで飛び込む業種」は、数年以内に半分以上が消えるのが普通だ。</p>
+    <p>ただし分母には注意。全産業で見ると、帝国データバンクのデータベースに載る企業の創業<span class="num">5年後生存率は80.7％</span>（2023年版中小企業白書）。白書自身が「実際の生存率より高めに出ている可能性がある」と注記している通り、データベースに載る時点で選別が済んでいる。個人の小さな飲食店と、法人として記録に残る企業では、見ている集団が違う。数字は分母とセットで読む。</p>
+    <p>それでも飲食が厳しいのは事実で、理由は単純だ。参入障壁が低く、供給が無限に増える。Q2の言葉で言えば関所が無い。だから案が要る。案とは次の6つを言えることだ。</p>
+    <ul>
+      <li>誰に売るのか（客の顔が浮かぶか）</li>
+      <li>何を売るのか（他店ではなく自分から買う理由）</li>
+      <li>いくらで売るのか（価格決定権は自分にあるか）</li>
+      <li>なぜまた来るのか（再来店・継続の仕組み）</li>
+      <li>損益分岐は何杯・何人か（数字で言えるか）</li>
+      <li>供給が増えたらどう守るのか（立地・専門性・顧客接点）</li>
+    </ul>
+    <div class="box">
+      <div class="box-t">事例 ── 損益分岐を言えない店</div>
+      <p>月固定費<span class="num">60万円</span>、客単価<span class="num">1,000円</span>、粗利率<span class="num">65％</span>なら、1客の粗利は<span class="num">650円</span>。損益分岐は月<span class="num">約923客</span>、営業25日で1日<span class="num">約37客</span>。この計算を即答できない店主は、自分の店が何人来れば死なないかを知らずに家賃を払い続けている。それは経営ではなく、毎月の賭けだ。</p>
+    </div>
+    <p class="oneline">案とは情熱のことではない。誰に・何を・いくらで・なぜ自分か・なぜまた来るか・分岐は何人か。言えなければ、廃業率の分母に入る。</p>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section class="q" id="q4">
+  <div class="q-rail"><div class="q-num">Q4</div><div class="weight">重さ<div class="bar"><i style="width:44%"></i></div></div></div>
+  <div>
+    <h2>資本金が無いと失敗しやすいの？手元にいくらあればいいの？</h2>
+    <p class="verdict">資本は「強さ」ではない。<span class="hl">「待てる時間」を買うもの</span>だ。</p>
+    <p>Q3の通り、飲食店は3年以内に約7割が消えるという通説が出回る業種だ。だが死因の多くは「案が外れた」こと自体ではない。案が当たる前に現金が尽きることだ。着火は遅れて来る。資本が無いと、正しい案でも着火前に死ぬ。</p>
+    <p>目安はこうだ。創業計画では運転資金を最低<span class="num">3〜6か月分</span>確保することが推奨され、計画上は<span class="num">6か月分</span>が望ましいとされる。自己資金は総資金の<span class="num">3分の1程度</span>あると金融機関の信用を得やすい、という現場の目安もある。そこから引く線引きはシンプルだ。</p>
+    <ul>
+      <li><b>最低ライン：</b>固定費＋生活費の<span class="num">6か月分</span>。これ以下は「始める」ではなく「賭ける」</li>
+      <li><b>攻められるライン：</b>同<span class="num">12か月分</span>。失敗を1回吸収して、次の一手が打てる</li>
+    </ul>
+    <div class="calc">
+      <div class="box-t">試算 ── あなたの「待てる時間」はいくらか</div>
+      <label>月の固定費＋生活費　<span class="val" id="cap-monthly-val">70万円</span></label>
+      <input type="range" id="cap-monthly" min="20" max="200" step="5" value="70" aria-label="月の固定費と生活費（万円）">
+      <div class="calc-out">
+        <div class="cell"><div class="cap">3か月分（薄い）</div><div class="amt" id="cap-3">210万円</div></div>
+        <div class="cell hot"><div class="cap">6か月分（最低）</div><div class="amt" id="cap-6">420万円</div></div>
+        <div class="cell"><div class="cap">12か月分（攻められる）</div><div class="amt" id="cap-12">840万円</div></div>
+      </div>
+    </div>
+    <p>月70万円かかるなら、最低420万円、攻めるなら840万円。これが「いくらあればいいか」の答えだ。金額そのものより、<b>固定費を下げる方が効く</b>。月の burn が半分になれば、同じ資本で待てる時間は2倍になる。金持ち思考が低固定費に執着するのは、ケチだからではない。入口の偶然が来るまでの生存時間を買っているからだ。</p>
+    <p class="oneline">資本金とは、運が来るまで死なないための時間の購入費である。</p>
+  </div>
+</section>
+
+<!-- Q5 -->
+<section class="q" id="q5">
+  <div class="q-rail"><div class="q-num">Q5</div><div class="weight">重さ<div class="bar"><i style="width:54%"></i></div></div></div>
+  <div>
+    <h2>売上を伸ばせば、金持ちになれるの？</h2>
+    <p class="verdict">なれない。見るべきは売上ではなく<span class="hl">取り分率</span>だ。</p>
+    <p>コンビニが分かりやすい。本部がブランド・商品開発・物流という関所を掌握し、加盟店が店舗運営を受け持つ。加盟店は人件費と廃棄を抱え、本部は粗利からロイヤリティを抜く。公正取引委員会の実態調査（2020年公表）の項目別中央値を並べると、こうなる。</p>
+    <table>
+      <tr><th>項目（中央値）</th><th class="r">金額</th><th class="r">売上比</th></tr>
+      <tr><td>売上高</td><td class="r"><span class="num">1億8,600万円</span></td><td class="r"><span class="num">100％</span></td></tr>
+      <tr><td>ロイヤリティ（本部へ）</td><td class="r"><span class="num">2,888万円</span></td><td class="r"><span class="num">約16％</span></td></tr>
+      <tr><td>従業員給与</td><td class="r"><span class="num">1,500万円</span></td><td class="r"><span class="num">約8％</span></td></tr>
+      <tr><td>廃棄ロス</td><td class="r"><span class="num">468万円</span></td><td class="r"><span class="num">約2.5％</span></td></tr>
+      <tr><td><b>オーナーの収入</b></td><td class="r"><b><span class="num">586万円</span></b></td><td class="r"><b><span class="num">約3％</span></b></td></tr>
+    </table>
+    <p class="tbl-note">※各項目の中央値から機械的に計算された値で、同一店舗の収支ではない。ロイヤリティは粗利の約5割に相当する。</p>
+    <p>売上1億8,600万円の店を回して、手元は約3％。売上が伸びても取り分率が低ければ、伸びた分は関所の所有者へ流れる。しかも廃棄の原価を売上原価に入れない方式では、捨てた分にもロイヤリティがかかる。リスクは加盟店、取り分は本部。これが配分の設計だ。</p>
+    <h3>加盟店オーナーは中間の席。ただし<span class="hl">フランチャイズはマジで負のギャンブル</span>になりやすい</h3>
+    <p>加盟店オーナーはクルーよりは上にいる。事業リスクを持つ代わりに、店長を雇って自分は店に立たないことも、複数店に広げることも、うまくいけば店ごと売って出口を作ることもできる。取り分は「利益＋出口」だ。だが所有しているのはブランドでも土地でも客でもない。<b>本部の関所を通る権利（運営権）を、契約期間つきで買っただけ</b>だ。価格・商品・仕入れ先・看板は本部のもので、売却も譲渡も、たいてい本部の承認と買い手の審査が要る。</p>
+    <p>しかも加盟店の取り分は、ロイヤリティの「方式」でまるで変わる。率の数字だけ見ても意味がない。<b>何を分母にかけるか</b>が全てだ。</p>
+    <table>
+      <tr><th>ロイヤリティ方式</th><th>繁盛したら／不振なら</th><th>代表例と罠</th></tr>
+      <tr>
+        <td><b>売上歩合型</b><br>売上 × ○％</td>
+        <td>繁盛するほど本部も自動で増える。不振でも売上がある限り容赦なくかかる。利益が出ていなくても払う</td>
+        <td>飲食系に多い。マクドナルドは固定ロイヤルティーが売上の<span class="num">3％</span>。ただしそれで終わりではない（下の混合型）</td>
+      </tr>
+      <tr>
+        <td><b>粗利分配型（チャージ）</b><br>粗利 × ○％</td>
+        <td>儲けの原資そのものを本部と分け合う。粗利が増えるほど本部の取り分も増え、加盟店に残る割合は最初から決まっている</td>
+        <td>コンビニ型。粗利の約半分前後を本部が取る設計が多い。廃棄原価を粗利計算から除く定義だと、捨てた商品の分にもチャージがかかる</td>
+      </tr>
+      <tr>
+        <td><b>定額型</b><br>月○万円</td>
+        <td>売上が伸びても本部への支払いは増えない。伸びた分はほぼ加盟店のもの。逆に不振でも固定費として残る</td>
+        <td>サービス系・教室系などに多い。加盟店にとって唯一「上振れが青天井に近い」方式だが、立ち上げ期の資金を圧迫する</td>
+      </tr>
+      <tr>
+        <td><b>段階制・最低保証つき</b><br>帯ごとに率が変動／最低額あり</td>
+        <td>粗利や売上の帯が上がると率も上がる累進型なら、繁盛の上澄みほど本部が厚く取る。最低保証額があれば、不振でも本部の取り分に下限がある</td>
+        <td>コンビニ大手は段階制が基本。逆に帯が上がると率が下がる契約もあるので、向きまで読まないと比べられない</td>
+      </tr>
+      <tr>
+        <td><b>混合型・隠れ負担型</b><br>ロイヤリティ＋賃料歩合＋広告費＋システム料＋仕入マージン</td>
+        <td>表のロイヤリティ率が低く見えても、別名目で何重にも抜かれる。本部は売上・賃料・仕入れの全部から取る</td>
+        <td>マクドナルドは固定<span class="num">3％</span>に加え、広告宣伝費<span class="num">4.5％</span>、インフラサービスフィー、売上連動のレントロイヤルティーが別にかかる。本部指定の仕入れ価格にマージンが乗る型も同じ構造</td>
+      </tr>
+    </table>
+    <p class="tbl-note">※率や条件はチェーン・契約タイプ・時期で変わる。ここでは方式の構造を示すもので、個別契約の条件ではない。</p>
+    <p>分母の違いを数字で見ると一発だ。月商<span class="num">300万円</span>、粗利率<span class="num">30％</span>（粗利<span class="num">90万円</span>）の店なら、「売上の<span class="num">5％</span>」は月<span class="num">15万円</span>だが、「粗利の<span class="num">50％</span>」は月<span class="num">45万円</span>。定額<span class="num">15万円</span>なら、月商が倍になっても支払いは<span class="num">15万円</span>のまま。「ロイヤリティ5％です」と言われて安いと思ったら分母が粗利だった、というのが一番よくある誤読だ。</p>
+    <div class="box">
+      <div class="box-t">なぜ「負のギャンブル」なのか ── 非対称性が逆向き</div>
+      <p>Q9で言う金持ち思考の非対称性は「下振れは小さく、上振れは青天井」だ。フランチャイズ加盟は、その逆になりやすい。</p>
+      <ul>
+        <li><b>本部の下振れは小さい。</b>加盟金は先に受け取り、ロイヤリティは加盟店の利益ではなく売上や粗利から先に抜く。店が赤字でも、本部の取り分はゼロにならない</li>
+        <li><b>加盟店の下振れは大きい。</b>初期投資と借入、人件費、廃棄、家賃は全部加盟店持ち。値上げで逃げることも、仕入れ先を変えることも、たいていできない</li>
+        <li><b>上振れは削られる。</b>歩合・粗利分配・段階制では、繁盛するほど本部の取り分も自動で増える。自分が作った繁盛の上澄みを、契約で先に分け合う約束をしている</li>
+        <li><b>出口にも鍵がかかっている。</b>契約期間の縛り、中途解約の違約金、原状回復費、更新料。店を売るにも本部の承認と買い手審査、譲渡手数料がかかることが多い。「辞めたいときに辞められない」のが一番重い</li>
+        <li><b>近隣出店と本部都合の変更。</b>テリトリー（商圏の独占）が保証されていない契約では、自分の店が育てた商圏に同ブランドの店が来ることもある</li>
+      </ul>
+      <p>つまり加盟店は、<b>負けは自己資本で受け、勝ちは本部と分け合い、出口は本部の承認制</b>という席に座る。これが「マジで負のギャンブル」の中身だ。もちろん全加盟店が負けるわけではない。定額型で伸び代が自分のものになる契約、土地・建物を自分で所有している契約、複数店で店長人件費を払っても黒字が残る規模、売りたいときに買い手が付く立地と契約残存期間。この条件が揃えば、加盟店は資本家側へ寄っていく。逆に、自分の労働を無給で入れてやっと黒字の1店舗は、オーナーの看板を付けたクルーだ。借金つきで。</p>
+    </div>
+    <p class="oneline">加盟店が買うのは関所ではない。関所の通行権だ。通行料の計算方式と、出口の鍵の場所を読まずに買うと、負のギャンブルになる。</p>
+    <div class="box gold">
+      <div class="box-t">売上自慢が無意味な理由</div>
+      <p>「年商1億です」は何の証明にもならない。取り分率<span class="num">3％</span>の年商1億より、取り分率<span class="num">60％</span>の年商1,000万円の方が、手元は2倍だ。金持ちは売上を語らない。配分を語る。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q6 -->
+<section class="q" id="q6">
+  <div class="q-rail"><div class="q-num">Q6</div><div class="weight">重さ<div class="bar"><i style="width:64%"></i></div></div></div>
+  <div>
+    <h2>マクドナルドで言えば、クルーは何者なの？</h2>
+    <p class="verdict">はっきり言う。<span class="hl">クルーは奴隷で、刈り取られる側</span>だ。</p>
+    <p>マクドナルドの構造を見ろ。ハンバーガーを焼くのは加盟店とクルー。だが本部は一等地の土地・建物を確保して加盟店に貸し、<b>賃料とロイヤリティ</b>を得る。しかもその取り分は加盟店の「利益」ではなく「売上」にかかる。加盟店が赤字でも、本部は売上から先に抜く。クルーはその最下層で、時間を時給で切り売りする。</p>
+    <p>クルーの位置の何が底辺か。①売るものが自分の労働時間だけで、供給が無限に増える（代わりはいくらでもいる）。②価格を決められない（時給は会社が決める）。③客との接点を所有していない（客はブランドに来るのであって、クルー個人に来るのではない）。④寝ている間に金が流れる権利がゼロ。⑤頑張って売上を伸ばしても、伸びた分は家賃とロイヤリティと加盟店へ流れ、自分の取り分率は1ミリも上がらない。</p>
+    <p>「バイト、バイト」と時給の数十円の差だけを叫んで回っている奴は、配分の底辺にいる。時給<span class="num">1,100円</span>と<span class="num">1,200円</span>の差を追いかける間に、関所の所有者は売上の<span class="num">1割超</span>を何もしなくても抜いている。問題は時給の額ではない。<b>取り分率が固定された席に座り続けていること</b>だ。人間の価値の話ではない。座席の話だ。座席は変えられるが、底辺の座席で努力しても座席は変わらない。</p>
+    <div class="box">
+      <div class="box-t">同じ店の中の配分（模式図）</div>
+      <p>客が払う<span class="num">100円</span>の行き先は、原材料、クルーの人件費、家賃、ロイヤリティ、そして最後に加盟店の残り。クルーの取り分は「働いた時間分だけ」で上限が決まっている。本部の取り分は「売上の一定割合」で、店が繁盛するほど自動で増える。<b>上限のある取り分と、青天井の取り分。</b>この非対称性が全てだ。</p>
+    </div>
+    <p>もちろん、クルーをやること自体が悪いのではない。学費や生活費や、次の一手の資本を作るための通過点なら正しい。底辺なのは、そこが終着点だと思い込み、時給の交渉だけが人生の交渉だと思っている状態だ。</p>
+    <p class="oneline">労働は入口の資本を作る手段としては正しい。だが労働だけを売り続ける席に、富は座らない。</p>
+  </div>
+</section>
+
+<!-- Q7 -->
+<section class="q" id="q7">
+  <div class="q-rail"><div class="q-num">Q7</div><div class="weight">重さ<div class="bar"><i style="width:74%"></i></div></div></div>
+  <div>
+    <h2>ストーリー性って、本当に必要なの？</h2>
+    <p class="verdict">必要だ。人は機能ではなく、<span class="hl">意味と証明</span>を買う。</p>
+    <p>デビアスが売ったのは宝石そのものではない。「ダイヤモンドを贈るという文化」だ。1930年代、婚約指輪にダイヤモンドという習慣は一般的ではなかった。デビアスは広告代理店を雇い、「A Diamond Is Forever（ダイヤモンドは永遠）」という物語で需要そのものを作った。「給料3か月分」にも宝石学的な根拠は一切ない。マーケティングが作った消費の目安だ。だがその目安が文化になり、価格の上限を決めた。</p>
+    <p>ただし物語だけでは広告費で終わる。プレミアムが付くのは、3つが揃ったときだ。</p>
+    <ul>
+      <li><b>物語</b> ── なぜそれが特別なのかを語れる</li>
+      <li><b>供給の固定</b> ── 欲しい人が増えても、物が増えない</li>
+      <li><b>証明</b> ── ブランド・鑑定・ランキングなど「他人が欲しがっている証拠」</li>
+    </ul>
+    <p>デビアスは供給も握っていたから、物語で作った需要を自分で刈れた。物語は需要を作り、所有権がその需要を刈る。逆に、物語だけあって供給が無限に増えるものは、熱狂のたびに値崩れする。ストーリー性を求めるのは正しいが、物語の所有者と供給の所有者が誰かまで見ないと、他人の物語の通行料を払う側になる。</p>
+    <div class="box gold">
+      <div class="box-t">中身の価値と、床の上の上振れ</div>
+      <p>物の価値には「床」がある。素材・機能・実用としての価値だ。だが床を超えた上振れは、他人が欲しがっているという証明で決まる。物語と証明は、その上振れを作る装置だ。そして上振れを刈れるのは、供給を固定して所有している側だけだ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q8 -->
+<section class="q" id="q8">
+  <div class="q-rail"><div class="q-num">Q8</div><div class="weight">重さ<div class="bar"><i style="width:84%"></i></div></div></div>
+  <div>
+    <h2>配当・配分・複利はどこに入るの？経済の話にならない？</h2>
+    <p class="verdict">経済化はする。だがこれは教科書の話ではなく、<span class="hl">刈った後どうするか</span>の話だ。</p>
+    <p>3つの言葉は、実は同じ一本の線だ。</p>
+    <ul>
+      <li><b>配分</b> ── 売上の何％が誰に行くか。Q5・Q6で見た通り、これが座席の正体</li>
+      <li><b>配当</b> ── 関所の所有権を現金化したもの。株主は店に立たずに、利益の配分を受け取る</li>
+      <li><b>複利</b> ── 刈った分を消費せず、次の関所へ再投入すること。位置が位置を生む</li>
+    </ul>
+    <p>配当は魔法ではない。企業が稼いだ利益の一部を株主に渡すだけで、渡した分だけ企業価値は下がる。意味があるのは「所有権が現金を生む」という構造そのものだ。クルーは働いた時間だけ金になる。株主は、他人が働いた結果の配分を受け取る。Q6の座席の話が、そのまま株式の形になっただけだ。</p>
+    <p>複利の数字を置く。元本<span class="num">100万円</span>を年<span class="num">5％</span>で回し続けた場合（税・手数料・値動きは無視した単純計算）：</p>
+    <table>
+      <tr><th>期間</th><th class="r">年5％</th><th class="r">年7％</th></tr>
+      <tr><td><span class="num">10年</span></td><td class="r"><span class="num">約163万円</span></td><td class="r"><span class="num">約197万円</span></td></tr>
+      <tr><td><span class="num">20年</span></td><td class="r"><span class="num">約265万円</span></td><td class="r"><span class="num">約387万円</span></td></tr>
+      <tr><td><span class="num">30年</span></td><td class="r"><span class="num">約432万円</span></td><td class="r"><span class="num">約761万円</span></td></tr>
+    </table>
+    <p>倍になる年数は「72÷利回り」でざっくり分かる（72の法則）。年<span class="num">6％</span>なら約<span class="num">12年</span>、年<span class="num">8％</span>なら約<span class="num">9年</span>。複利の本体は利回りの高さより、<b>途中で刈り取って消費しないこと</b>と、<b>死なずに続ける時間</b>だ。配当を再投資すれば株数が増え、増えた株がまた配当を生む。逆に配当を毎回使えば、複利は単利に退化する。</p>
+    <div class="calc">
+      <div class="box-t">試算 ── 複利の効き方</div>
+      <label>元本　<span class="val" id="cmp-principal-val">100万円</span></label>
+      <input type="range" id="cmp-principal" min="10" max="1000" step="10" value="100" aria-label="元本（万円）">
+      <label>年利回り（想定）　<span class="val" id="cmp-rate-val">5％</span></label>
+      <input type="range" id="cmp-rate" min="1" max="12" step="0.5" value="5" aria-label="年利回り（パーセント）">
+      <label>期間　<span class="val" id="cmp-years-val">30年</span></label>
+      <input type="range" id="cmp-years" min="5" max="40" step="1" value="30" aria-label="期間（年）">
+      <div class="calc-out">
+        <div class="cell"><div class="cap">単利なら</div><div class="amt" id="cmp-simple">250万円</div></div>
+        <div class="cell hot"><div class="cap">複利なら</div><div class="amt" id="cmp-compound">432万円</div></div>
+        <div class="cell"><div class="cap">倍になるまで</div><div class="amt" id="cmp-double">約14年</div></div>
+      </div>
+      <p class="tbl-note" style="margin-top:12px">※一定利回りを仮定した単純計算。実際の運用成果を保証するものではない。高配当をうたうものほど、元本が削れていないか（タコ足でないか）を確認すること。</p>
+    </div>
+    <p>注意点も置く。配当利回りの高さだけを追うと、株価が下がったから利回りが高く見えるだけの罠に入る。配当は「利益の配分」であって、利益が無ければ続かない。見るべきは利回りの数字ではなく、その企業が関所を持ち、利益を生み続けられるかだ。結局Q2に戻る。</p>
+    <p class="oneline">配分が座席を決め、配当が所有権を現金に変え、複利が座席を増やす。経済の話ではなく、刈った後の作法の話だ。</p>
+  </div>
+</section>
+
+<!-- Q9 -->
+<section class="q" id="q9">
+  <div class="q-rail"><div class="q-num">Q9</div><div class="weight">重さ<div class="bar"><i style="width:92%"></i></div></div></div>
+  <div>
+    <h2>では「刈り取れる位置」はどう取るの？当たったらどうするの？</h2>
+    <p class="verdict">条件は3つ。そして<span class="hl">出口は当たる前に決める</span>。</p>
+    <ul>
+      <li><b>流れが増える</b> ── 市場・熱量・政策で金と人が集まってくる場所</li>
+      <li><b>供給が急に増えない</b> ── 立地・免許・在庫・ブランド・顧客接点・専門性</li>
+      <li><b>価格決定権がある</b> ── 値段を自分で決められる</li>
+    </ul>
+    <p>1つ欠けると、ただ忙しいだけになる。流れだけあって供給が無限に増える場所は、参入者が押し寄せて取り分が消える。供給が固定でも流れが無ければ、倉庫の在庫だ。小さくても構わない。駅前の角地、顧客リスト、専門在庫、地域の信頼。小さな関所を所有することから始まる。</p>
+    <p>そして当たったら、天井で刈ること。熱狂は大衆が作り、二番目の山は稀だ。当たった事業や在庫に居座らず、刈った分を次の関所へ移す。ここで経営者が資本家に変わる。出口のルールは当たる前に決めておかないと、熱狂の中で自分も大衆になる。「まだ上がる」は、刈る側の言葉ではなく、刈られる側の言葉だ。</p>
+    <p>位置も劣化する。大企業が隣に来る。規制が変わる。技術が関所を壊す。関所は永遠ではないから、その前に売るか移るかまでが経営だ。所有権にしがみつくことと、所有権を使いこなすことは違う。</p>
+    <div class="box">
+      <div class="box-t">非対称性 ── 金持ち思考の核</div>
+      <p>下振れは低固定費と小さな賭けで限定する。上振れは在庫・株式・事業売却で青天井にする。負けは小さく、勝ちは大きく。この形を何度も繰り返せる席に座ることが、再現性のある「運の良さ」の正体だ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q10 -->
+<section class="q" id="q10">
+  <div class="q-rail"><div class="q-num">Q10</div><div class="weight">重さ<div class="bar"><i style="width:100%"></i></div></div></div>
+  <div>
+    <h2>入口の偶然は誰にでも来るの？確率や遺伝子論は入ってこないの？</h2>
+    <p class="verdict">入ってくる。むしろここが一番重い。<span class="hl">抽選券の枚数も、当選時の倍率も、平等ではない。</span></p>
+    <p>まず確率の話。入口の偶然は「来るか来ないか」の二択ではない。何回引けるか（試行回数）、引くまでに死なないか（生存）、当たったときに何倍になる席にいるか（倍率）。この3つの積で決まる。低固定費で長く生き、試行回数を増やし、倍率の高い席に座る。これがQ1〜Q9の全部を一文にしたものだ。</p>
+    <p>次に遺伝子の話。双子研究では、所得のばらつきのうち遺伝的要因で説明される割合（遺伝率）は無視できない大きさで推定されている。米国の双子約4万4千組を使った研究では、対数所得の遺伝率は約<span class="num">36％</span>、双子同士の影響を除くと約<span class="num">31％</span>と推定された。フィンランドの双子で生涯所得を見た研究では、女性で約<span class="num">40％</span>、男性で<span class="num">5割超</span>が遺伝的要因と結びついたとされる。</p>
+    <p>ただし遺伝率の読み方を間違えるな。遺伝率<span class="num">36％</span>は「あなたの所得の36％が遺伝子で決まっている」という意味ではない。「その集団・その環境では、所得のばらつきの36％が遺伝的な違いと結びついている」という意味だ。環境が変われば数字も変わる。しかも遺伝子は直接金を持ってこない。認知能力、忍耐、リスク許容度、健康、見た目といった性質を通じて、教育や職業選択や「どの席に座りやすいか」に効いてくる。さらに、親の所得・国・時代という出生の抽選が、その上に乗る。</p>
+    <p>つまり入口の偶然は、出生の時点で既に傾いている。抽選券を多く持って生まれる者と、少ない者。当たったときの倍率が高い席に座りやすい者と、座りにくい者。これを「努力不足」で片付けるのは嘘だし、「遺伝子で決まっている」で諦めるのも嘘だ。傾きはある。だが傾きの中で、試行回数と生存と座席の倍率は、まだ動かせる部分だ。</p>
+    <div class="box gold">
+      <div class="box-t">それでも動かせるもの</div>
+      <p>出生と遺伝子は選べない。だが固定費は下げられる。試行回数は増やせる。座席は少しずつ移せる。刈った分を消費するか再投入するかは選べる。金持ち思考とは、傾いた抽選の中で、動かせる変数だけを徹底的に動かすことだ。</p>
+    </div>
+
+    <h3 style="margin:28px 0 4px">最後に判定 ── あなたは刈る側か、刈られる側か</h3>
+    <p>金持ちの視点は5つの軸しか見ていない。価格決定権、顧客接点、所有権収入、非対称性と出口、再配分と複利。いまの自分の席に一番近いものを選べ。きれいごとは判定を狂わせる。</p>
+    <div class="judge-head">
+      <span class="judge-progress" id="judge-progress">0 / 5</span>
+      <div class="judge-bar"><i id="judge-bar-fill"></i></div>
+      <button type="button" class="judge-shuffle" id="judge-shuffle">選択肢をシャッフルしてやり直す</button>
+    </div>
+    <p class="judge-note">選択肢の並びは毎回ランダム。一番上や左が正解とは限らない。</p>
+    <div id="judge-questions"></div>
+    <div id="judge-result" aria-live="polite"></div>
+    <noscript><p>判定にはJavaScriptが必要です。</p></noscript>
+  </div>
+</section>
+
+<!-- finale -->
+<section class="finale">
+  <h2>運は入口の偶然で、<em>富は位置の所有権</em>。その例示。</h2>
+  <p>言い切るだけでは足りないので、実例を並べる。全部、同じ構造をしている。</p>
+  <div class="ex">
+    <div class="card">
+      <h3>マクドナルド</h3>
+      <p>ハンバーガーを焼くのは加盟店とクルー。本部は<b>一等地の土地・建物を確保して貸し</b>、賃料とロイヤリティを売上から先に抜く。加盟店が赤字でも本部は取る。クルーは時給だけ。同じ店の中で、座席で取り分が決まる。</p>
+    </div>
+    <div class="card">
+      <h3>コンビニ</h3>
+      <p>店を回すのは加盟店、<b>ブランドと物流という関所</b>を持つのは本部。売上約1億8,600万円の店で、オーナーの収入は中央値で約586万円（約3％）。廃棄と人件費は加盟店、ロイヤリティは本部。</p>
+    </div>
+    <div class="card">
+      <h3>デビアス</h3>
+      <p>石そのものではなく、<b>供給と「永遠の愛」という物語の両方</b>を握った側が価格を決めた。「給料3か月分」は伝統ではなく、広告が作った目安。物語で需要を作り、供給の所有で刈った。</p>
+    </div>
+    <div class="card">
+      <h3>駅前の一等地</h3>
+      <p>店の努力で客が増えても、最後に<b>家賃を上げて刈るのは土地の所有者</b>。テナントの成功は、大家の賃料に変換される。努力した者ではなく、場所を所有した者が取る。</p>
+    </div>
+    <div class="card">
+      <h3>プラットフォーム</h3>
+      <p>出品者と配信者が中身を作り、在庫・制作・炎上のリスクを持つ。<b>流れと決済と規約を所有する側</b>が手数料を抜く。いい商品は「刈られる材料」を増やすだけだ。</p>
+    </div>
+    <div class="card">
+      <h3>株主と配当</h3>
+      <p>店に立たない者が、<b>利益の配分</b>を受け取る。配当を再投資すれば所有権が増え、増えた所有権がまた配当を生む。複利とは、座席が座席を生む仕組みのことだ。</p>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-weight:900;color:#fff;font-size:18px">入口の偶然は、傾いた抽選として来る。そこで刈れるかどうかは、先にどこに座っていたかで決まる。</p>
+</section>
+
+<div class="sources">
+  <h3>数字の出典・注記</h3>
+  <ul>
+    <li>ラーメン店の廃業率（1年約40％・3年約70％）：飲食店ドットコム過去調査の引用。<a href="https://news.yahoo.co.jp/expert/articles/b207432e638721f43506a44419b3c7315b7eb162" target="_blank" rel="noopener">Yahoo!ニュース エキスパート記事</a></li>
+    <li>カフェの累積廃業率：<a href="https://biz.moneyforward.com/restaurant/basic/2289/" target="_blank" rel="noopener">マネーフォワード クラウド</a>（飲食店ドットコム調査に基づく表）</li>
+    <li>創業5年後生存率80.7％（帝国データバンク収録企業）：<a href="https://www.chusho.meti.go.jp/pamflet/hakusyo/2023/chusho/b2_2_2.html" target="_blank" rel="noopener">2023年版中小企業白書</a>。白書自身が高めに出ている可能性を注記</li>
+    <li>運転資金3〜6か月分・自己資金3分の1の目安：<a href="https://biz.moneyforward.com/establish/basic/77424/" target="_blank" rel="noopener">マネーフォワード クラウド会社設立</a></li>
+    <li>コンビニ加盟店の収支中央値：公正取引委員会実態調査（2020年公表）の整理。<a href="https://jpcpg.co.jp/column/franchise-cost-reduction/" target="_blank" rel="noopener">株式会社日商保コラム</a></li>
+    <li>ロイヤリティの3方式（売上比率型・固定額型・粗利分配型）と分母の違い：<a href="https://fc-databank.com/blog/royalty-type-calculation-comparison.html" target="_blank" rel="noopener">フランチャイズデータバンク</a></li>
+    <li>マクドナルドの固定ロイヤルティー3％＋レントロイヤルティー＋インフラサービスフィーの構成：<a href="https://biz-mp.jp/industry/fastfood/fc/mcdonalds/" target="_blank" rel="noopener">ビジネスモデルナビ（情報開示書面の整理）</a>。広告宣伝費4.5％・インフラ0.7％は<a href="https://orend.jp/fc/mag/b0097" target="_blank" rel="noopener">OREND FC</a></li>
+    <li>コンビニのチャージ率・段階制・廃棄原価の扱い：<a href="https://fc-research.com/conveni/guide/royalty/" target="_blank" rel="noopener">フランチャイズリサーチ</a></li>
+    <li>加盟店の出口（更新料・中途解約の違約金・譲渡の本部承認）：<a href="https://fc-databank.com/blog/fc-exit-strategy-reality-note.html" target="_blank" rel="noopener">フランチャイズデータバンク</a></li>
+    <li>デビアスと「A Diamond Is Forever」・給料目安の変遷：<a href="https://www.marketingsociety.com/the-library/tagline-forever" target="_blank" rel="noopener">The Marketing Society</a></li>
+    <li>所得の遺伝率（米国双子研究、約36％→調整後約31％）：<a href="https://www.pnas.org/doi/10.1073/pnas.2620927123" target="_blank" rel="noopener">PNAS</a>／<a href="https://www.census.gov/library/stories/2026/12/genetics-and-earnings.html" target="_blank" rel="noopener">米国国勢調査局の解説</a></li>
+    <li>複利・損益分岐・資本金の試算は、本文に明記した仮定に基づく単純計算。運用成果の保証ではない</li>
+  </ul>
+</div>
+
+<p class="stamp">作成:2026/12/22 火 02時　更新日:2026/12/22 火 02時</p>
+
+</div>
+
+<script>
+// 読了プログレス
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+
+// 資本金シミュレータ
+(function(){
+  var input=document.getElementById('cap-monthly');
+  function fmt(v){return v.toLocaleString('ja-JP')+'万円';}
+  function update(){
+    var m=parseInt(input.value,10);
+    document.getElementById('cap-monthly-val').textContent=fmt(m);
+    document.getElementById('cap-3').textContent=fmt(m*3);
+    document.getElementById('cap-6').textContent=fmt(m*6);
+    document.getElementById('cap-12').textContent=fmt(m*12);
+  }
+  input.addEventListener('input',update);
+  update();
+})();
+
+// 複利シミュレータ
+(function(){
+  var p=document.getElementById('cmp-principal'),
+      r=document.getElementById('cmp-rate'),
+      y=document.getElementById('cmp-years');
+  function fmt(v){return Math.round(v).toLocaleString('ja-JP')+'万円';}
+  function update(){
+    var principal=parseFloat(p.value), rate=parseFloat(r.value), years=parseFloat(y.value);
+    document.getElementById('cmp-principal-val').textContent=fmt(principal);
+    document.getElementById('cmp-rate-val').textContent=rate+'％';
+    document.getElementById('cmp-years-val').textContent=years+'年';
+    var simple=principal*(1+rate/100*years);
+    var compound=principal*Math.pow(1+rate/100,years);
+    document.getElementById('cmp-simple').textContent=fmt(simple);
+    document.getElementById('cmp-compound').textContent=fmt(compound);
+    document.getElementById('cmp-double').textContent='約'+Math.round(72/rate)+'年';
+  }
+  [p,r,y].forEach(function(el){el.addEventListener('input',update);});
+  update();
+})();
+
+// 刈る側 / 刈られる側 判定（5択×5問、選択肢は毎回シャッフル）
+(function(){
+  var QUESTIONS=[
+    {axis:'価格決定権', q:'あなたの収入の「値段」は、誰が決めている？',
+     next:'値上げテストを小さくやること。離れない理由（専門性・立地・在庫・物語）を1つ作れば、価格は自分のものになる。',
+     options:[
+      {s:4,t:'自分が価格表を決める。値上げしても客が離れにくい理由（供給の固定・ブランド・立地）がある',n:'値付けできる側は、熱狂もインフレも自分の取り分に変換できる。'},
+      {s:3,t:'自分で価格を決められる。ただし競合と比較されるので、値上げは慎重になる',n:'価格決定権はある。次は「値上げしても離れない理由」＝供給の固定だ。'},
+      {s:2,t:'契約・単価表の範囲で交渉はできるが、基本の表は相手が持っている',n:'交渉はできるが表は相手のもの。通行料の割引交渉をしている段階だ。'},
+      {s:1,t:'時給・単価は会社や発注者が決める。自分は受けるか辞めるかだけ',n:'受けるか辞めるかしかないのは、価格ではなく席を選んでいるだけだ。'},
+      {s:0,t:'価格交渉どころか、シフトや案件の配分も相手任せ。代わりはすぐ来る',n:'代わりがすぐ来る席では、頑張るほど関所の所有者が儲かる。'}
+     ]},
+    {axis:'顧客接点', q:'客との接点は、誰のものか？',
+     next:'顧客リストを自分の手元に移すこと。媒体や本部が止まっても連絡できる接点を、まず1つ所有する。',
+     options:[
+      {s:4,t:'顧客リスト・会員・一等地など接点そのものを所有し、使いたい他者から料金を取る',n:'接点を貸す側。人が集まる場所そのものが関所になっている。'},
+      {s:3,t:'自分の名前や店に客がついている。媒体が止まっても自分から連絡できる',n:'名前に客がついている。媒体に止められても生き残れる資産だ。'},
+      {s:2,t:'SNSやプラットフォーム上に客がいる。フォロワーは半分自分の資産だと思っている',n:'フォロワーは資産のようで、規約とアルゴリズムは他人のものだ。'},
+      {s:1,t:'客は会社・本部・プラットフォームのもの。自分が辞めれば接点は消える',n:'辞めた瞬間に客が消えるなら、客はあなたのものではない。'},
+      {s:0,t:'客の顔も知らない。作業だけ渡され、誰が払っているかも見えない',n:'誰が払っているか見えない労働は、配分の最下流だ。'}
+     ]},
+    {axis:'所有権収入', q:'寝ている間にも、金は流れてくるか？',
+     next:'余剰を配当・賃料・権利など「寝ていても入る形」へ少しずつ変換すること。比率が上がるほど労働は任意になる。',
+     options:[
+      {s:4,t:'配当・賃料・ロイヤリティ・権利収入が生活費の大半を賄い、働くかどうか選べる',n:'労働が任意になった状態。金持ちの定義に一番近い。'},
+      {s:3,t:'所有権からの収入が定期的に入り、労働収入をしっかり補っている',n:'所有権が現金を生み始めている。あとは比率を上げるだけだ。'},
+      {s:2,t:'少しの配当・在庫・副収入はあるが、止まればすぐ労働に戻る',n:'種はある。ただし生活費を賄うまでは、まだ労働が本体だ。'},
+      {s:1,t:'収入はほぼ労働時間に比例する。休めばその分だけ減る',n:'時間と収入が直結している間、上限は自分の体力で決まる。'},
+      {s:0,t:'休めば収入はゼロ。しかも固定費や借入だけは休まず出ていく',n:'収入は止まるのに固定費は止まらない。一番危ない形だ。'}
+     ]},
+    {axis:'非対称性と出口', q:'失敗したときと、成功したとき。取り分はどうなる？',
+     next:'契約と出口を読み直すこと。違約金・本部承認・更新条件を確認し、下振れの上限を先に決める。',
+     options:[
+      {s:4,t:'下振れは小さく限定され、上振れは所有権で青天井。売る・撤退する出口も自分で決められる',n:'負けは小さく勝ちは大きく、出口も自分の手にある。これが刈る側の形だ。'},
+      {s:3,t:'失敗しても致命傷にはならず、成功したら事業・在庫・株を売って現金化できる',n:'非対称性がある。出口の買い手と時期を、当たる前に決めておけ。'},
+      {s:2,t:'リスクは自分持ちだが、上振れの一部は手数料やロイヤリティで相手へ流れる',n:'リスクは自分、上澄みは相手。配分の設計を読み直す席だ。'},
+      {s:1,t:'借入・固定費・廃棄など下振れは全部自分。上振れは段階制や手数料で削られる',n:'下振れ自己負担・上振れ手数料控除。負のギャンブルに近い。'},
+      {s:0,t:'成功しても承認なしに売れず、失敗すれば借金と違約金だけが残る',n:'成功しても売れず、失敗すれば借金だけ残る。鍵は相手が持っている。'}
+     ]},
+    {axis:'再配分と複利', q:'刈った金は、その後どうなる？',
+     next:'再配分のルールを先に決めること。入ったら何％を次の関所へ回すか、数字で固定してから使う。',
+     options:[
+      {s:4,t:'消費せず次の関所（所有権）へ再配分する。配当や利益も再投資するルールがある',n:'刈った金が次の関所を買う。複利はここで初めて効く。'},
+      {s:3,t:'余剰は投資・在庫・事業へ回し、生活水準は上げすぎない',n:'再配分の習慣がある。生活水準を上げないのが防御線だ。'},
+      {s:2,t:'貯金はするが、所有権への変換はまだ偶然や気分任せ',n:'貯めるだけでは所有権にならない。変換先を決める段階だ。'},
+      {s:1,t:'入った分は生活と消費で消え、次も労働から稼ぎ直す',n:'毎回ゼロから労働で稼ぎ直す。取り分率が永遠に上がらない。'},
+      {s:0,t:'入る前に使い、借入やギャンブルで未来の取り分まで先に刈られている',n:'未来の取り分まで先に刈られている。まず止血が先だ。'}
+     ]}
+  ];
+  var RANKS=[
+    {min:17,title:'資本の配分者席',desc:'関所を所有し、刈った分で次の関所を買っている。<b>刈る側</b>だ。あとは位置の劣化を見張り、出口を熱狂の前に決めておくこと。'},
+    {min:13,title:'本部・土地の所有者席',desc:'価格・接点・権利の多くが自分のものになっている。<b>刈る側に座っている</b>。弱い軸を1つ潰せば、配分者席が見える。'},
+    {min:9,title:'加盟店オーナー席',desc:'利益と出口はあるが、関所そのものは他人のもの。<b>利益＋出口 ＜ FCでほぼ負け</b>の席だ。通行権を所有権に変えられるかが分岐点。'},
+    {min:5,title:'店舗の運営者席',desc:'売上は回しているが、残りは薄い。<b>まだ刈られる側</b>だ。忙しさと取り分率を混同するな。関所を1つ小さく所有することから。'},
+    {min:0,title:'クルー／バイト席',desc:'時間を売り、価格も接点も相手のもの。<b>配分の底辺</b>だ。人間の価値ではなく座席の問題。時給の数十円より、座席を変える一手に時間を使え。'}
+  ];
+  var wrap=document.getElementById('judge-questions');
+  var result=document.getElementById('judge-result');
+  var progress=document.getElementById('judge-progress');
+  var barFill=document.getElementById('judge-bar-fill');
+  var answers=[null,null,null,null,null];
+  var LETTERS=['A','B','C','D','E'];
+
+  function shuffle(arr){
+    var a=arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function render(){
+    answers=[null,null,null,null,null];
+    wrap.innerHTML='';
+    result.className='';
+    result.innerHTML='';
+    updateProgress();
+    QUESTIONS.forEach(function(item,qi){
+      var block=document.createElement('div');
+      block.className='judge-q';
+      var axis=document.createElement('div');
+      axis.className='axis';
+      axis.textContent='軸'+(qi+1)+' ── '+item.axis;
+      block.appendChild(axis);
+      var q=document.createElement('p');
+      q.textContent=(qi+1)+'. '+item.q;
+      block.appendChild(q);
+      var opts=document.createElement('div');
+      opts.className='judge-opts';
+      var feedback=document.createElement('div');
+      feedback.className='judge-feedback';
+      shuffle(item.options).forEach(function(opt,oi){
+        var btn=document.createElement('button');
+        btn.type='button';
+        btn.setAttribute('aria-pressed','false');
+        var letter=document.createElement('span');
+        letter.className='letter';
+        letter.textContent=LETTERS[oi];
+        var text=document.createElement('span');
+        text.textContent=opt.t;
+        btn.appendChild(letter);
+        btn.appendChild(text);
+        btn.addEventListener('click',function(){
+          var siblings=opts.querySelectorAll('button');
+          siblings.forEach(function(b){b.classList.remove('sel');b.setAttribute('aria-pressed','false');});
+          btn.classList.add('sel');
+          btn.setAttribute('aria-pressed','true');
+          answers[qi]=opt.s;
+          feedback.textContent=opt.n;
+          feedback.classList.add('show');
+          updateProgress();
+          if(answers.indexOf(null)===-1){showResult();}
+        });
+        opts.appendChild(btn);
+      });
+      block.appendChild(opts);
+      block.appendChild(feedback);
+      wrap.appendChild(block);
+    });
+  }
+
+  function updateProgress(){
+    var done=answers.filter(function(a){return a!==null;}).length;
+    progress.textContent=done+' / 5';
+    barFill.style.width=(done/5*100)+'%';
+  }
+
+  function showResult(){
+    var total=answers.reduce(function(a,b){return a+b;},0);
+    var rank=RANKS.filter(function(r){return total>=r.min;})[0];
+    var weak=0;
+    answers.forEach(function(s,i){if(s<answers[weak]){weak=i;}});
+    var axesHtml=QUESTIONS.map(function(item,i){
+      return '<div class="judge-axis'+(i===weak?' weak':'')+'"><span>'+item.axis+(i===weak?' ←最弱':'')+'</span>'+
+        '<span class="track"><i style="width:'+(answers[i]/4*100)+'%"></i></span>'+
+        '<span class="pts">'+answers[i]+' / 4</span></div>';
+    }).join('');
+    result.innerHTML=
+      '<div class="score">SCORE '+total+' / 20</div>'+
+      '<div class="rank">判定 ── <em>'+rank.title+'</em></div>'+
+      '<p>'+rank.desc+'</p>'+
+      '<div class="judge-axes">'+axesHtml+'</div>'+
+      '<p style="margin-top:16px"><b>次の一手（'+QUESTIONS[weak].axis+'）：</b>'+QUESTIONS[weak].next+'</p>';
+    result.classList.add('show');
+  }
+
+  document.getElementById('judge-shuffle').addEventListener('click',render);
+  render();
+})();
+</script>
+</body>
+</html>
